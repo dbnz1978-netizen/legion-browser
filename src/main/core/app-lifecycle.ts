@@ -3,7 +3,7 @@ import { BrowserService } from "../browser/browser-service.js";
 import { IpcController } from "../ipc/ipc-controller.js";
 import { NavigationService } from "../navigation/navigation-service.js";
 import { WindowManager } from "../window/window-manager.js";
-import { UpdateKeyStore } from "../modules/updater/update-key-store.js";
+import { GitHubPatStore } from "../modules/updater/update-key-store.js";
 
 export function startApplication(): void {
   app.setName("Легион");
@@ -29,12 +29,12 @@ export function startApplication(): void {
       ipcController?.dispose();
     });
 
-    const updateKeyStore = new UpdateKeyStore();
+    const githubPatStore = new GitHubPatStore();
     ipcController = new IpcController(
       windowManager.getToolbarWebContents(),
       navigation,
       browser,
-      updateKeyStore,
+      githubPatStore,
       (expanded) => windowManager.setSettingsExpanded(expanded)
     );
     ipcController.register();
