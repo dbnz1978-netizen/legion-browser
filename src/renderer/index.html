@@ -61,20 +61,20 @@
         <button id="close-settings-button" class="settings-close-button" type="button" aria-label="Закрыть настройки">×</button>
       </div>
       <p id="update-key-status" class="settings-status" role="status">Проверка сохранённого ключа…</p>
-      <label class="settings-label" for="update-key-input">Общий ключ обновлений</label>
+      <label class="settings-label" for="update-key-input">GitHub Personal Access Token</label>
       <input
         id="update-key-input"
         class="settings-key-input"
         type="password"
         autocomplete="new-password"
         spellcheck="false"
-        placeholder="Введите общий ключ"
+        placeholder="Вставьте GitHub PAT"
       />
       <div class="settings-actions">
         <button id="save-update-key-button" class="settings-action-button" type="button">Сохранить ключ</button>
         <button id="remove-update-key-button" class="settings-remove-button" type="button">Удалить ключ</button>
       </div>
-      <p class="settings-hint">Без сохранённого ключа проверка обновлений отключена. Ключ хранится в защищённом хранилище Windows.</p>
+      <p class="settings-hint">Токен проверяется через GitHub и хранится в защищённом хранилище Windows (DPAPI). Не отправляйте его в сообщения и не публикуйте.</p>
     </section>
 
     <script type="module" src="./main.js"></script>
