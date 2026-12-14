@@ -28,6 +28,8 @@ SHA-256 alone does not authenticate the publisher if an attacker can replace bot
 
 The repository is private. LEGION must not contain a GitHub Personal Access Token. A separate HTTPS update service must validate the shared key and proxy private Release access using a server-side credential. Hosting, domain, endpoint contract, TLS, and secret storage remain to be selected.
 
-## Status
+## Implementation status
 
-Release automation and manifest groundwork are being added. Runtime updater, key-entry UI, validation service, signed-package verification, installer helper, and rollback are not implemented yet.
+Implemented in the current development branch: encrypted shared-key storage through Electron safeStorage (Windows DPAPI-backed) and minimal key entry/removal from the settings button. The key is stored under Electron userData, outside the application installation directory.
+
+Still pending: remote key validation, release lookup, private-release download proxy, signature verification, startup orchestration, separate installer helper, rollback, and end-to-end Windows tests. Until these are complete, saving a key does not activate update checks or install updates.
