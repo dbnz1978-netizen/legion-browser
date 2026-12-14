@@ -1,52 +1,29 @@
-# LEGION update service contract
+# LEGION GitHub API access
 
-## Purpose
+## Architecture decision
+LEGION uses one owner-issued GitHub Fine-grained Personal Access Token (PAT) for all users. The desktop app calls GitHub REST API directly. No Cloudflare Worker, proxy service, or separate update server is used.
 
-The GitHub repository is private. The desktop application must not contain a GitHub Personal Access Token. A small HTTPS service validates the one shared update key and brokers access to private GitHub Release assets.
+## PAT configuration
+- Resource owner: `dbnz1978-netizen`.
+- Repository access: only `legion-browser`.
+- Permissions: Contents — Read-only; Metadata — Read-only.
+- Recommended expiration: one year.
+- The token is entered in the LEGION activation window and encrypted with Electron `safeStorage` (Windows DPAPI).
 
-## Proposed API
-
-### POST /v1/updates/check
-
-Request headers:
-- `Authorization: Bearer <shared-update-key>`
-- `Content-Type: application/json`
-
-Request body:
-
-```json
-{
-  "product": "LEGION",
-  "currentVersion": "0.1.0",
-  "platform": "win32",
-  "architecture": "x64",
-  "channel": "stable"
-}
-```
-
-The service validates the shared key on every request before reading release metadata. It returns either `updateAvailable: false` or the latest compatible release metadata and a short-lived download authorization token. Invalid keys return an authorization error and never receive release details.
-
-### GET /v1/updates/assets/{assetId}
-
-The client supplies the short-lived download token in an Authorization header. The service streams the requested private GitHub Release asset without revealing the GitHub credential or issuing a permanent public URL.
+## GitHub REST API sequence
+1. `GET https://api.github.com/user` with `Authorization: Bearer <PAT>`; verify the returned login is `dbnz1978-netizen`.
+2. `GET https://api.github.com/repos/dbnz1978-netizen/legion-browser`; verify the exact repository identity.
+3. `GET https://api.github.com/repos/dbnz1978-netizen/legion-browser/releases/latest`; obtain release metadata and asset IDs.
+4. Download the selected Windows x64 ZIP through the GitHub release asset API using its asset ID and `Accept: application/octet-stream`.
 
 ## Security requirements
+- HTTPS only; fixed owner and repository constants.
+- Never accept arbitrary GitHub URLs from renderer input.
+- Never send the PAT to renderer code or log it.
+- Validate status codes and distinguish invalid/insufficient token permissions from transient network errors.
+- Validate version, platform, architecture, asset name, size, and SHA-256.
+- SHA-256 detects corruption but does not authenticate the publisher if both manifest and asset can be replaced. Add a signed manifest or verify Authenticode before unattended installation.
+- Preserve user profiles and all app data during installation and rollback.
 
-- HTTPS only.
-- Shared key and GitHub credential stored as server-side secrets.
-- Never log request Authorization headers or raw keys.
-- Rate-limit failed key attempts.
-- Short-lived, scoped download tokens.
-- Strict product, version, platform, architecture, and asset allow-lists.
-- Verify the requested asset belongs to the current approved release.
-- Do not accept arbitrary GitHub URLs from the client (avoid an open proxy).
-- Keep server-side GitHub credentials out of desktop releases.
-- Sign release metadata with Ed25519 or require Authenticode verification before enabling unattended installation. SHA-256 alone is not a publisher signature.
-
-## Deployment decision
-
-Implementation is blocked on selecting a hosting environment and service URL. A small serverless HTTPS endpoint is sufficient; the owner must choose the provider/account and domain before production secrets can be configured.
-
-## Not implemented
-
-This document defines the proposed contract only. No server endpoint exists yet, and the desktop app does not contact an update service.
+## Implementation status
+The encrypted PAT store and settings field exist. The GitHub API client, activation window, release lookup, streaming download, signature verification, installation helper, rollback, and Windows end-to-end tests remain pending. Do not create or enter the production PAT until the activation and validation flow is ready.
