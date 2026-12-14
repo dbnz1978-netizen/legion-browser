@@ -4,6 +4,7 @@ import { IPC_CHANNELS } from "../../shared/ipc-channels.js";
 import { BrowserService } from "../browser/browser-service.js";
 import { NavigationService } from "../navigation/navigation-service.js";
 import { GitHubPatStore } from "../modules/updater/update-key-store.js";
+import { GitHubApiClient } from "../modules/updater/github-api-client.js";
 
 const REGISTERED_CHANNELS = [
   IPC_CHANNELS.getState,
@@ -24,6 +25,7 @@ export class IpcController {
     private readonly navigation: NavigationService,
     private readonly browser: BrowserService,
     private readonly githubPatStore: GitHubPatStore,
+    private readonly githubApi: GitHubApiClient,
     private readonly onSettingsExpanded: (expanded: boolean) => void
   ) {}
 
@@ -76,6 +78,7 @@ export class IpcController {
       if (typeof pat !== "string") {
         throw new TypeError("GitHub PAT должен быть текстовой строкой.");
       }
+      await this.githubApi.validatePat(pat);
       await this.githubPatStore.savePat(pat);
     });
 
