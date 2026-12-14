@@ -13,6 +13,12 @@ const forwardButton = element<HTMLButtonElement>("forward-button");
 const reloadButton = element<HTMLButtonElement>("reload-button");
 const homeButton = element<HTMLButtonElement>("home-button");
 const settingsButton = element<HTMLButtonElement>("settings-button");
+const settingsPanel = element<HTMLElement>("settings-panel");
+const closeSettingsButton = element<HTMLButtonElement>("close-settings-button");
+const updateKeyInput = element<HTMLInputElement>("update-key-input");
+const updateKeyStatus = element<HTMLElement>("update-key-status");
+const saveUpdateKeyButton = element<HTMLButtonElement>("save-update-key-button");
+const removeUpdateKeyButton = element<HTMLButtonElement>("remove-update-key-button");
 
 function renderState(state: BrowserState): void {
   if (document.activeElement !== addressInput) {
@@ -60,39 +66,89 @@ homeButton.addEventListener("click", () => {
   void runCommand(() => window.legion.goHome());
 });
 
-async function manageUpdateKey(): Promise<void> {
+async function refreshUpdateKeyStatus(): Promise<void> {
+  const status = await window.legion.getUpdateKeyStatus();
+  updateKeyStatus.textContent = status.hasKey
+    ? "Общий ключ сохранён. Проверка обновлений пока не активирована: сервер обновлений ещё подключается."
+    : "Общий ключ не задан. Проверка обновлений отключена.";
+  removeUpdateKeyButton.disabled = !status.hasKey;
+}
+
+async function closeSettings(): Promise<void> {
+  settingsPanel.hidden = true;
   try {
-    const status = await window.legion.getUpdateKeyStatus();
-    const promptText = status.hasKey
-      ? "Общий ключ обновлений уже сохранён. Введите новый ключ или оставьте поле пустым, чтобы удалить сохранённый ключ."
-      : "Введите общий ключ обновлений. Если ключа пока нет, нажмите «Отмена».";
-
-    const value = window.prompt(promptText);
-    if (value === null) return;
-
-    if (value.trim().length > 0) {
-      await window.legion.saveUpdateKey(value);
-      window.alert("Общий ключ обновлений сохранён в защищённом хранилище Windows.");
-      return;
-    }
-
-    if (status.hasKey && window.confirm("Удалить сохранённый ключ обновлений?")) {
-      await window.legion.clearUpdateKey();
-      window.alert("Ключ обновлений удалён. Проверка обновлений отключена.");
-      return;
-    }
-
-    if (!status.hasKey) {
-      window.alert("Ключ не задан. Проверка обновлений отключена.");
-    }
+    await window.legion.setSettingsExpanded(false);
   } catch (error) {
-    console.error("Не удалось изменить ключ обновлений:", error);
-    window.alert("Не удалось сохранить настройки ключа обновлений. Проверьте доступность защищённого хранилища Windows.");
+    console.error("Не удалось закрыть панель настроек:", error);
+  }
+}
+
+async function openSettings(): Promise<void> {
+  settingsPanel.hidden = false;
+  try {
+    await window.legion.setSettingsExpanded(true);
+    await refreshUpdateKeyStatus();
+    updateKeyInput.focus();
+  } catch (error) {
+    console.error("Не удалось открыть настройки обновлений:", error);
+    updateKeyStatus.textContent = "Не удалось загрузить состояние ключа.";
   }
 }
 
 settingsButton.addEventListener("click", () => {
-  void manageUpdateKey();
+  if (settingsPanel.hidden) {
+    void openSettings();
+  } else {
+    void closeSettings();
+  }
+});
+
+closeSettingsButton.addEventListener("click", () => {
+  void closeSettings();
+});
+
+saveUpdateKeyButton.addEventListener("click", async () => {
+  const key = updateKeyInput.value.trim();
+  if (!key) {
+    updateKeyStatus.textContent = "Введите общий ключ перед сохранением.";
+    updateKeyInput.focus();
+    return;
+  }
+
+  saveUpdateKeyButton.disabled = true;
+  try {
+    await window.legion.saveUpdateKey(key);
+    updateKeyInput.value = "";
+    updateKeyStatus.textContent = "Ключ сохранён в защищённом хранилище Windows. Проверка обновлений пока не активирована.";
+    await refreshUpdateKeyStatus();
+  } catch (error) {
+    console.error("Не удалось сохранить ключ обновлений:", error);
+    updateKeyStatus.textContent = "Не удалось сохранить ключ. Проверьте защищённое хранилище Windows.";
+  } finally {
+    saveUpdateKeyButton.disabled = false;
+  }
+});
+
+removeUpdateKeyButton.addEventListener("click", async () => {
+  if (!window.confirm("Удалить сохранённый общий ключ обновлений?")) return;
+
+  removeUpdateKeyButton.disabled = true;
+  try {
+    await window.legion.clearUpdateKey();
+    updateKeyInput.value = "";
+    updateKeyStatus.textContent = "Ключ удалён. Проверка обновлений отключена.";
+    await refreshUpdateKeyStatus();
+  } catch (error) {
+    console.error("Не удалось удалить ключ обновлений:", error);
+    updateKeyStatus.textContent = "Не удалось удалить ключ обновлений.";
+    removeUpdateKeyButton.disabled = false;
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !settingsPanel.hidden) {
+    void closeSettings();
+  }
 });
 
 window.legion.onStateChange(renderState);
