@@ -14,7 +14,8 @@ const REGISTERED_CHANNELS = [
   IPC_CHANNELS.goHome,
   IPC_CHANNELS.getUpdateKeyStatus,
   IPC_CHANNELS.saveUpdateKey,
-  IPC_CHANNELS.clearUpdateKey
+  IPC_CHANNELS.clearUpdateKey,
+  IPC_CHANNELS.setSettingsExpanded
 ];
 
 export class IpcController {
@@ -22,7 +23,8 @@ export class IpcController {
     private readonly toolbarContents: WebContents,
     private readonly navigation: NavigationService,
     private readonly browser: BrowserService,
-    private readonly updateKeyStore: UpdateKeyStore
+    private readonly updateKeyStore: UpdateKeyStore,
+    private readonly onSettingsExpanded: (expanded: boolean) => void
   ) {}
 
   register(): void {
@@ -80,6 +82,14 @@ export class IpcController {
     ipcMain.handle(IPC_CHANNELS.clearUpdateKey, async (event) => {
       this.assertTrustedSender(event);
       await this.updateKeyStore.clearKey();
+    });
+
+    ipcMain.handle(IPC_CHANNELS.setSettingsExpanded, (event, expanded: unknown) => {
+      this.assertTrustedSender(event);
+      if (typeof expanded !== "boolean") {
+        throw new TypeError("Параметр отображения настроек должен быть логическим.");
+      }
+      this.onSettingsExpanded(expanded);
     });
   }
 
