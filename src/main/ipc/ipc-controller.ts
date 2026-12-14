@@ -3,7 +3,7 @@ import type { BrowserState } from "../../shared/browser-api.js";
 import { IPC_CHANNELS } from "../../shared/ipc-channels.js";
 import { BrowserService } from "../browser/browser-service.js";
 import { NavigationService } from "../navigation/navigation-service.js";
-import { UpdateKeyStore } from "../modules/updater/update-key-store.js";
+import { GitHubPatStore } from "../modules/updater/update-key-store.js";
 
 const REGISTERED_CHANNELS = [
   IPC_CHANNELS.getState,
@@ -12,9 +12,9 @@ const REGISTERED_CHANNELS = [
   IPC_CHANNELS.goForward,
   IPC_CHANNELS.reload,
   IPC_CHANNELS.goHome,
-  IPC_CHANNELS.getUpdateKeyStatus,
-  IPC_CHANNELS.saveUpdateKey,
-  IPC_CHANNELS.clearUpdateKey,
+  IPC_CHANNELS.getGitHubPatStatus,
+  IPC_CHANNELS.saveGitHubPat,
+  IPC_CHANNELS.clearGitHubPat,
   IPC_CHANNELS.setSettingsExpanded
 ];
 
@@ -23,7 +23,7 @@ export class IpcController {
     private readonly toolbarContents: WebContents,
     private readonly navigation: NavigationService,
     private readonly browser: BrowserService,
-    private readonly updateKeyStore: UpdateKeyStore,
+    private readonly githubPatStore: GitHubPatStore,
     private readonly onSettingsExpanded: (expanded: boolean) => void
   ) {}
 
@@ -66,22 +66,22 @@ export class IpcController {
       return this.browser.getState();
     });
 
-    ipcMain.handle(IPC_CHANNELS.getUpdateKeyStatus, async (event) => {
+    ipcMain.handle(IPC_CHANNELS.getGitHubPatStatus, async (event) => {
       this.assertTrustedSender(event);
-      return { hasKey: await this.updateKeyStore.hasKey() };
+      return { hasKey: await this.githubPatStore.hasPat() };
     });
 
-    ipcMain.handle(IPC_CHANNELS.saveUpdateKey, async (event, key: unknown) => {
+    ipcMain.handle(IPC_CHANNELS.saveGitHubPat, async (event, key: unknown) => {
       this.assertTrustedSender(event);
       if (typeof key !== "string") {
-        throw new TypeError("Ключ обновления должен быть текстовой строкой.");
+        throw new TypeError("GitHub PAT должен быть текстовой строкой.");
       }
-      await this.updateKeyStore.saveKey(key);
+      await this.githubPatStore.savePat(key);
     });
 
-    ipcMain.handle(IPC_CHANNELS.clearUpdateKey, async (event) => {
+    ipcMain.handle(IPC_CHANNELS.clearGitHubPat, async (event) => {
       this.assertTrustedSender(event);
-      await this.updateKeyStore.clearKey();
+      await this.githubPatStore.clearPat();
     });
 
     ipcMain.handle(IPC_CHANNELS.setSettingsExpanded, (event, expanded: unknown) => {
