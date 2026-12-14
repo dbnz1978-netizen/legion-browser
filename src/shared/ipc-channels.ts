@@ -6,8 +6,8 @@ export const IPC_CHANNELS = {
   goForward: "browser:go-forward",
   reload: "browser:reload",
   goHome: "browser:go-home",
-  getUpdateKeyStatus: "updater:get-key-status",
-  saveUpdateKey: "updater:save-key",
-  clearUpdateKey: "updater:clear-key",
+  getGitHubPatStatus: "updater:get-github-pat-status",
+  saveGitHubPat: "updater:save-github-pat",
+  clearGitHubPat: "updater:clear-github-pat",
   setSettingsExpanded: "settings:set-expanded"
 } as const;
