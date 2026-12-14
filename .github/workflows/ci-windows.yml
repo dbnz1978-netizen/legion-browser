@@ -27,13 +27,7 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Type-check
-        run: npm run check
-
-      - name: Run tests
-        run: npm test
-
-      - name: Build Windows installer and ZIP
+      - name: Validate, test and build Windows installer and ZIP
         run: npm run dist:win
 
       - name: Upload build packages
