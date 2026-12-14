@@ -20,6 +20,15 @@ const browserApi: BrowserApi = {
   goHome: () =>
     ipcRenderer.invoke(IPC_CHANNELS.goHome),
 
+  getUpdateKeyStatus: () =>
+    ipcRenderer.invoke(IPC_CHANNELS.getUpdateKeyStatus),
+
+  saveUpdateKey: (key) =>
+    ipcRenderer.invoke(IPC_CHANNELS.saveUpdateKey, key),
+
+  clearUpdateKey: () =>
+    ipcRenderer.invoke(IPC_CHANNELS.clearUpdateKey),
+
   onStateChange: (callback) => {
     const listener = (_event: Electron.IpcRendererEvent, state: BrowserState): void => {
       callback(state);
