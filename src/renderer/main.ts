@@ -15,10 +15,10 @@ const homeButton = element<HTMLButtonElement>("home-button");
 const settingsButton = element<HTMLButtonElement>("settings-button");
 const settingsPanel = element<HTMLElement>("settings-panel");
 const closeSettingsButton = element<HTMLButtonElement>("close-settings-button");
-const updateKeyInput = element<HTMLInputElement>("update-key-input");
-const updateKeyStatus = element<HTMLElement>("update-key-status");
-const saveUpdateKeyButton = element<HTMLButtonElement>("save-update-key-button");
-const removeUpdateKeyButton = element<HTMLButtonElement>("remove-update-key-button");
+const githubPatInput = element<HTMLInputElement>("update-key-input");
+const githubPatStatus = element<HTMLElement>("update-key-status");
+const saveGitHubPatButton = element<HTMLButtonElement>("save-update-key-button");
+const removeGitHubPatButton = element<HTMLButtonElement>("remove-update-key-button");
 
 function renderState(state: BrowserState): void {
   if (document.activeElement !== addressInput) {
@@ -66,12 +66,12 @@ homeButton.addEventListener("click", () => {
   void runCommand(() => window.legion.goHome());
 });
 
-async function refreshUpdateKeyStatus(): Promise<void> {
-  const status = await window.legion.getUpdateKeyStatus();
-  updateKeyStatus.textContent = status.hasKey
-    ? "Общий ключ сохранён. Проверка обновлений пока не активирована: сервер обновлений ещё подключается."
-    : "Общий ключ не задан. Проверка обновлений отключена.";
-  removeUpdateKeyButton.disabled = !status.hasKey;
+async function refreshGitHubPatStatus(): Promise<void> {
+  const status = await window.legion.getGitHubPatStatus();
+  githubPatStatus.textContent = status.hasPat
+    ? "GitHub PAT сохранён. Проверка доступа к репозиторию будет выполняться при запуске."
+    : "GitHub PAT не задан. Проверка обновлений отключена.";
+  removeGitHubPatButton.disabled = !status.hasPat;
 }
 
 async function closeSettings(): Promise<void> {
@@ -87,11 +87,11 @@ async function openSettings(): Promise<void> {
   settingsPanel.hidden = false;
   try {
     await window.legion.setSettingsExpanded(true);
-    await refreshUpdateKeyStatus();
-    updateKeyInput.focus();
+    await refreshGitHubPatStatus();
+    githubPatInput.focus();
   } catch (error) {
     console.error("Не удалось открыть настройки обновлений:", error);
-    updateKeyStatus.textContent = "Не удалось загрузить состояние ключа.";
+    githubPatStatus.textContent = "Не удалось загрузить состояние ключа.";
   }
 }
 
@@ -107,41 +107,41 @@ closeSettingsButton.addEventListener("click", () => {
   void closeSettings();
 });
 
-saveUpdateKeyButton.addEventListener("click", async () => {
-  const key = updateKeyInput.value.trim();
+saveGitHubPatButton.addEventListener("click", async () => {
+  const key = githubPatInput.value.trim();
   if (!key) {
-    updateKeyStatus.textContent = "Введите общий ключ перед сохранением.";
-    updateKeyInput.focus();
+    githubPatStatus.textContent = "Вставьте GitHub PAT перед сохранением.";
+    githubPatInput.focus();
     return;
   }
 
-  saveUpdateKeyButton.disabled = true;
+  saveGitHubPatButton.disabled = true;
   try {
-    await window.legion.saveUpdateKey(key);
-    updateKeyInput.value = "";
-    updateKeyStatus.textContent = "Ключ сохранён в защищённом хранилище Windows. Проверка обновлений пока не активирована.";
-    await refreshUpdateKeyStatus();
+    await window.legion.saveGitHubPat(key);
+    githubPatInput.value = "";
+    githubPatStatus.textContent = "GitHub PAT сохранён в защищённом хранилище Windows.";
+    await refreshGitHubPatStatus();
   } catch (error) {
     console.error("Не удалось сохранить ключ обновлений:", error);
-    updateKeyStatus.textContent = "Не удалось сохранить ключ. Проверьте защищённое хранилище Windows.";
+    githubPatStatus.textContent = "Не удалось сохранить ключ. Проверьте защищённое хранилище Windows.";
   } finally {
-    saveUpdateKeyButton.disabled = false;
+    saveGitHubPatButton.disabled = false;
   }
 });
 
-removeUpdateKeyButton.addEventListener("click", async () => {
-  if (!window.confirm("Удалить сохранённый общий ключ обновлений?")) return;
+removeGitHubPatButton.addEventListener("click", async () => {
+  if (!window.confirm("Удалить сохранённый GitHub PAT?")) return;
 
-  removeUpdateKeyButton.disabled = true;
+  removeGitHubPatButton.disabled = true;
   try {
-    await window.legion.clearUpdateKey();
-    updateKeyInput.value = "";
-    updateKeyStatus.textContent = "Ключ удалён. Проверка обновлений отключена.";
-    await refreshUpdateKeyStatus();
+    await window.legion.clearGitHubPat();
+    githubPatInput.value = "";
+    githubPatStatus.textContent = "GitHub PAT удалён. Проверка обновлений отключена.";
+    await refreshGitHubPatStatus();
   } catch (error) {
     console.error("Не удалось удалить ключ обновлений:", error);
-    updateKeyStatus.textContent = "Не удалось удалить ключ обновлений.";
-    removeUpdateKeyButton.disabled = false;
+    githubPatStatus.textContent = "Не удалось удалить ключ обновлений.";
+    removeGitHubPatButton.disabled = false;
   }
 });
 
