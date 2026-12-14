@@ -69,7 +69,7 @@ homeButton.addEventListener("click", () => {
 async function refreshGitHubPatStatus(): Promise<void> {
   const status = await window.legion.getGitHubPatStatus();
   githubPatStatus.textContent = status.hasPat
-    ? "GitHub PAT сохранён в защищённом хранилище. Проверка доступа к GitHub будет подключена следующим этапом."
+    ? "GitHub PAT сохранён и проверен через GitHub. Проверка новой версии при запуске будет подключена следующим этапом."
     : "GitHub PAT не задан. Проверка обновлений отключена.";
   removeGitHubPatButton.disabled = !status.hasPat;
 }
