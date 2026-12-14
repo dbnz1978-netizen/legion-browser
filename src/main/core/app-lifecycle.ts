@@ -34,7 +34,8 @@ export function startApplication(): void {
       windowManager.getToolbarWebContents(),
       navigation,
       browser,
-      updateKeyStore
+      updateKeyStore,
+      (expanded) => windowManager.setSettingsExpanded(expanded)
     );
     ipcController.register();
 
