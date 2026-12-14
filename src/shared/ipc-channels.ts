@@ -5,5 +5,8 @@ export const IPC_CHANNELS = {
   goBack: "browser:go-back",
   goForward: "browser:go-forward",
   reload: "browser:reload",
-  goHome: "browser:go-home"
+  goHome: "browser:go-home",
+  getUpdateKeyStatus: "updater:get-key-status",
+  saveUpdateKey: "updater:save-key",
+  clearUpdateKey: "updater:clear-key"
 } as const;
