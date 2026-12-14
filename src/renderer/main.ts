@@ -12,7 +12,7 @@ const backButton = element<HTMLButtonElement>("back-button");
 const forwardButton = element<HTMLButtonElement>("forward-button");
 const reloadButton = element<HTMLButtonElement>("reload-button");
 const homeButton = element<HTMLButtonElement>("home-button");
-const statusElement = element<HTMLSpanElement>("status");
+const settingsButton = element<HTMLButtonElement>("settings-button");
 
 function renderState(state: BrowserState): void {
   if (document.activeElement !== addressInput) {
@@ -24,27 +24,15 @@ function renderState(state: BrowserState): void {
   reloadButton.disabled = false;
   homeButton.disabled = false;
 
-  if (state.errorMessage) {
-    statusElement.textContent = "Ошибка загрузки: " + state.errorMessage;
-    statusElement.title = state.errorMessage;
-  } else {
-    statusElement.textContent = state.isLoading ? "Загрузка…" : "Готово";
-    statusElement.title = state.title;
-  }
-
   document.title = state.title + " — Легион";
 }
 
 async function runCommand(command: () => Promise<BrowserState>): Promise<void> {
-  statusElement.textContent = "Выполняется…";
-
   try {
     const state = await command();
     renderState(state);
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    statusElement.textContent = "Не удалось выполнить действие";
-    statusElement.title = message;
+    console.error("Не удалось выполнить команду браузера:", error);
   }
 }
 
@@ -72,12 +60,14 @@ homeButton.addEventListener("click", () => {
   void runCommand(() => window.legion.goHome());
 });
 
+settingsButton.addEventListener("click", () => {
+  window.alert("Раздел настроек будет добавлен на следующем этапе.");
+});
+
 window.legion.onStateChange(renderState);
 
 void window.legion.getState()
   .then(renderState)
   .catch((error: unknown) => {
-    const message = error instanceof Error ? error.message : String(error);
-    statusElement.textContent = "Не удалось получить состояние браузера";
-    statusElement.title = message;
+    console.error("Не удалось получить состояние браузера:", error);
   });
