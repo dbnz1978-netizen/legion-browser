@@ -1,7 +1,7 @@
 # LEGION releases
 
 ## Automated build
-The workflow `.github/workflows/release-windows.yml` runs on version tags matching `v*` and can also be started manually. It builds on a Windows runner, installs Node.js 24 and dependencies, runs `npm run dist:win`, generates `release/update-manifest.json`, and publishes EXE, ZIP, and manifest assets to a GitHub Release.
+The workflow `.github/workflows/release-windows.yml` runs on version tags matching `v*` . It builds on a Windows runner, installs Node.js 24 and dependencies, runs `npm run dist:win`, generates `release/update-manifest.json`, and publishes EXE, ZIP, and manifest assets to a GitHub Release.
 
 ## Publishing a version
 1. Update `version` in `package.json`.
