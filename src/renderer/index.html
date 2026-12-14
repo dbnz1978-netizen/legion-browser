@@ -60,10 +60,10 @@
         <h2 id="settings-title">Настройки обновлений</h2>
         <button id="close-settings-button" class="settings-close-button" type="button" aria-label="Закрыть настройки">×</button>
       </div>
-      <p id="update-key-status" class="settings-status" role="status">Проверка сохранённого GitHub PAT…</p>
-      <label class="settings-label" for="update-key-input">GitHub Personal Access Token</label>
+      <p id="github-pat-status" class="settings-status" role="status">Проверка сохранённого GitHub PAT…</p>
+      <label class="settings-label" for="github-pat-input">GitHub Personal Access Token</label>
       <input
-        id="update-key-input"
+        id="github-pat-input"
         class="settings-key-input"
         type="password"
         autocomplete="new-password"
@@ -71,8 +71,8 @@
         placeholder="Вставьте GitHub PAT"
       />
       <div class="settings-actions">
-        <button id="save-update-key-button" class="settings-action-button" type="button">Сохранить PAT</button>
-        <button id="remove-update-key-button" class="settings-remove-button" type="button">Удалить PAT</button>
+        <button id="save-github-pat-button" class="settings-action-button" type="button">Сохранить PAT</button>
+        <button id="remove-github-pat-button" class="settings-remove-button" type="button">Удалить PAT</button>
       </div>
       <p class="settings-hint">Токен проверяется через GitHub и хранится в защищённом хранилище Windows (DPAPI). Не отправляйте его в сообщения и не публикуйте.</p>
     </section>
