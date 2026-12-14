@@ -23,8 +23,8 @@ body {
 
 .toolbar {
   width: 100%;
-  height: 106px;
-  padding: 18px 22px 16px;
+  height: 85px;
+  padding: 12px 20px;
   background: #202938;
   color: #f4f7fb;
   border-bottom: 1px solid #354153;
@@ -35,7 +35,7 @@ body {
 .top-row {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   width: 100%;
   min-width: 0;
 }
@@ -49,14 +49,14 @@ body {
 }
 
 .brand-mark {
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   display: grid;
   place-items: center;
   background: #d7e5ff;
   color: #172338;
-  font-size: 23px;
+  font-size: 22px;
   font-weight: 800;
 }
 
@@ -69,13 +69,13 @@ body {
 .navigation {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   flex: 0 0 auto;
 }
 
 .icon-button {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border: 0;
   border-radius: 10px;
   background: transparent;
@@ -105,16 +105,26 @@ body {
   filter: brightness(0) invert(1);
 }
 
+.settings-button {
+  flex: 0 0 auto;
+  margin-left: 2px;
+}
+
+.settings-button img {
+  width: 20px;
+  height: 20px;
+}
+
 .address-form {
-  height: 46px;
+  height: 42px;
   min-width: 150px;
   flex: 1 1 auto;
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 0 6px 0 15px;
+  gap: 10px;
+  padding: 0 5px 0 14px;
   border: 1px solid #48566b;
-  border-radius: 13px;
+  border-radius: 12px;
   background: #f8fafc;
   box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
 }
@@ -148,10 +158,10 @@ body {
 }
 
 .go-button {
-  height: 34px;
-  padding: 0 17px;
+  height: 32px;
+  padding: 0 16px;
   border: 0;
-  border-radius: 9px;
+  border-radius: 8px;
   background: #dce8fb;
   color: #1e3455;
   font: inherit;
@@ -165,39 +175,24 @@ body {
   background: #c9dcf9;
 }
 
-.status {
-  min-width: 76px;
-  max-width: 180px;
-  overflow: hidden;
-  color: #aeb9ca;
-  font-size: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-align: right;
-}
-
 @media (max-width: 900px) {
   .toolbar {
     padding-inline: 12px;
   }
 
   .top-row {
-    gap: 9px;
+    gap: 8px;
   }
 
   .brand {
-    min-width: 42px;
+    min-width: 38px;
   }
 
   .brand-name {
     display: none;
   }
 
-  .status {
-    display: none;
-  }
-
   .go-button {
-    padding-inline: 11px;
+    padding-inline: 10px;
   }
 }
