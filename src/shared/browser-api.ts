@@ -7,8 +7,8 @@ export interface BrowserState {
   errorMessage: string | null;
 }
 
-export interface UpdateKeyStatus {
-  hasKey: boolean;
+export interface GitHubPatStatus {
+  hasPat: boolean;
 }
 
 export interface BrowserApi {
@@ -18,9 +18,9 @@ export interface BrowserApi {
   goForward(): Promise<BrowserState>;
   reload(): Promise<BrowserState>;
   goHome(): Promise<BrowserState>;
-  getUpdateKeyStatus(): Promise<UpdateKeyStatus>;
-  saveUpdateKey(key: string): Promise<void>;
-  clearUpdateKey(): Promise<void>;
+  getGitHubPatStatus(): Promise<GitHubPatStatus>;
+  saveGitHubPat(pat: string): Promise<void>;
+  clearGitHubPat(): Promise<void>;
   setSettingsExpanded(expanded: boolean): Promise<void>;
   onStateChange(callback: (state: BrowserState) => void): () => void;
 }
