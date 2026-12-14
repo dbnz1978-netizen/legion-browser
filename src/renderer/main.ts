@@ -60,8 +60,39 @@ homeButton.addEventListener("click", () => {
   void runCommand(() => window.legion.goHome());
 });
 
+async function manageUpdateKey(): Promise<void> {
+  try {
+    const status = await window.legion.getUpdateKeyStatus();
+    const promptText = status.hasKey
+      ? "Общий ключ обновлений уже сохранён. Введите новый ключ или оставьте поле пустым, чтобы удалить сохранённый ключ."
+      : "Введите общий ключ обновлений. Если ключа пока нет, нажмите «Отмена».";
+
+    const value = window.prompt(promptText);
+    if (value === null) return;
+
+    if (value.trim().length > 0) {
+      await window.legion.saveUpdateKey(value);
+      window.alert("Общий ключ обновлений сохранён в защищённом хранилище Windows.");
+      return;
+    }
+
+    if (status.hasKey && window.confirm("Удалить сохранённый ключ обновлений?")) {
+      await window.legion.clearUpdateKey();
+      window.alert("Ключ обновлений удалён. Проверка обновлений отключена.");
+      return;
+    }
+
+    if (!status.hasKey) {
+      window.alert("Ключ не задан. Проверка обновлений отключена.");
+    }
+  } catch (error) {
+    console.error("Не удалось изменить ключ обновлений:", error);
+    window.alert("Не удалось сохранить настройки ключа обновлений. Проверьте доступность защищённого хранилища Windows.");
+  }
+}
+
 settingsButton.addEventListener("click", () => {
-  window.alert("Раздел настроек будет добавлен на следующем этапе.");
+  void manageUpdateKey();
 });
 
 window.legion.onStateChange(renderState);
