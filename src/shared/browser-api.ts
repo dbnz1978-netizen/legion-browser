@@ -7,6 +7,10 @@ export interface BrowserState {
   errorMessage: string | null;
 }
 
+export interface UpdateKeyStatus {
+  hasKey: boolean;
+}
+
 export interface BrowserApi {
   getState(): Promise<BrowserState>;
   navigate(address: string): Promise<BrowserState>;
@@ -14,5 +18,8 @@ export interface BrowserApi {
   goForward(): Promise<BrowserState>;
   reload(): Promise<BrowserState>;
   goHome(): Promise<BrowserState>;
+  getUpdateKeyStatus(): Promise<UpdateKeyStatus>;
+  saveUpdateKey(key: string): Promise<void>;
+  clearUpdateKey(): Promise<void>;
   onStateChange(callback: (state: BrowserState) => void): () => void;
 }
