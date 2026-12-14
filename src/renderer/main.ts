@@ -123,7 +123,7 @@ saveGitHubPatButton.addEventListener("click", async () => {
     await refreshGitHubPatStatus();
   } catch (error) {
     console.error("Не удалось сохранить GitHub PAT:", error);
-    githubPatStatus.textContent = "Не удалось сохранить PAT. Проверьте защищённое хранилище Windows.";
+    githubPatStatus.textContent = error instanceof Error ? error.message : "Не удалось сохранить PAT. Проверьте подключение к GitHub и повторите попытку.";
   } finally {
     saveGitHubPatButton.disabled = false;
   }
