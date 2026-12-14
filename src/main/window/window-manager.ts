@@ -2,7 +2,7 @@ import { BaseWindow, WebContentsView, type WebContents } from "electron";
 import { join } from "node:path";
 
 const TOOLBAR_HEIGHT = 85;
-const SETTINGS_TOOLBAR_HEIGHT = 280;
+const SETTINGS_TOOLBAR_HEIGHT = 350;
 
 export class WindowManager {
   private readonly mainWindow: BaseWindow;
