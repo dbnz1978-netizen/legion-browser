@@ -20,14 +20,14 @@ const browserApi: BrowserApi = {
   goHome: () =>
     ipcRenderer.invoke(IPC_CHANNELS.goHome),
 
-  getUpdateKeyStatus: () =>
-    ipcRenderer.invoke(IPC_CHANNELS.getUpdateKeyStatus),
+  getGitHubPatStatus: () =>
+    ipcRenderer.invoke(IPC_CHANNELS.getGitHubPatStatus),
 
-  saveUpdateKey: (key) =>
-    ipcRenderer.invoke(IPC_CHANNELS.saveUpdateKey, key),
+  saveGitHubPat: (key) =>
+    ipcRenderer.invoke(IPC_CHANNELS.saveGitHubPat, key),
 
-  clearUpdateKey: () =>
-    ipcRenderer.invoke(IPC_CHANNELS.clearUpdateKey),
+  clearGitHubPat: () =>
+    ipcRenderer.invoke(IPC_CHANNELS.clearGitHubPat),
 
   setSettingsExpanded: (expanded) =>
     ipcRenderer.invoke(IPC_CHANNELS.setSettingsExpanded, expanded),
