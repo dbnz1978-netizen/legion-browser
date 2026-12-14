@@ -15,10 +15,10 @@ const homeButton = element<HTMLButtonElement>("home-button");
 const settingsButton = element<HTMLButtonElement>("settings-button");
 const settingsPanel = element<HTMLElement>("settings-panel");
 const closeSettingsButton = element<HTMLButtonElement>("close-settings-button");
-const githubPatInput = element<HTMLInputElement>("update-key-input");
-const githubPatStatus = element<HTMLElement>("update-key-status");
-const saveGitHubPatButton = element<HTMLButtonElement>("save-update-key-button");
-const removeGitHubPatButton = element<HTMLButtonElement>("remove-update-key-button");
+const githubPatInput = element<HTMLInputElement>("github-pat-input");
+const githubPatStatus = element<HTMLElement>("github-pat-status");
+const saveGitHubPatButton = element<HTMLButtonElement>("save-github-pat-button");
+const removeGitHubPatButton = element<HTMLButtonElement>("remove-github-pat-button");
 
 function renderState(state: BrowserState): void {
   if (document.activeElement !== addressInput) {
