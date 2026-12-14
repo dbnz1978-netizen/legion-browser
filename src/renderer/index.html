@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Легион</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="toolbar">
+      <div class="top-row">
+        <div class="brand" aria-label="Легион">
+          <span class="brand-mark">Л</span>
+          <span class="brand-name">ЛЕГИОН</span>
+        </div>
+
+        <nav class="navigation" aria-label="Навигация браузера">
+          <button id="back-button" class="icon-button" type="button" title="Назад" aria-label="Назад" disabled>
+            <img src="./assets/icons/back.svg" alt="" />
+          </button>
+          <button id="forward-button" class="icon-button" type="button" title="Вперёд" aria-label="Вперёд" disabled>
+            <img src="./assets/icons/forward.svg" alt="" />
+          </button>
+          <button id="reload-button" class="icon-button" type="button" title="Обновить" aria-label="Обновить">
+            <img src="./assets/icons/reload.svg" alt="" />
+          </button>
+          <button id="home-button" class="icon-button" type="button" title="Домой" aria-label="Домой">
+            <img src="./assets/icons/home.svg" alt="" />
+          </button>
+        </nav>
+
+        <form id="address-form" class="address-form" autocomplete="off">
+          <img class="address-icon" src="./assets/icons/search.svg" alt="" />
+          <input
+            id="address-input"
+            name="address"
+            type="text"
+            inputmode="url"
+            autocomplete="url"
+            spellcheck="false"
+            placeholder="Введите адрес сайта или поисковый запрос"
+            aria-label="Адрес сайта или поисковый запрос"
+          />
+          <button class="go-button" type="submit">Перейти</button>
+        </form>
+
+        <span id="status" class="status" role="status" aria-live="polite">Запуск…</span>
+      </div>
+    </header>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

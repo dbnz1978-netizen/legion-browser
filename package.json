@@ -1,0 +1,46 @@
+{
+  "name": "legion-browser",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Legion desktop browser built with Electron and Chromium",
+  "main": "dist/main/index.js",
+  "engines": { "node": ">=24.0.0" },
+  "scripts": {
+    "clean": "node -e \"const fs = require('node:fs'); for (const p of ['dist', 'release']) fs.rmSync(p, { recursive: true, force: true });\"",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:renderer": "tsc -p tsconfig.renderer.json && node scripts/copy-assets.mjs",
+    "build": "npm run clean && npm run build:main && npm run build:renderer",
+    "typecheck:main": "tsc --noEmit -p tsconfig.main.json",
+    "typecheck:renderer": "tsc --noEmit -p tsconfig.renderer.json",
+    "check": "npm run typecheck:main && npm run typecheck:renderer",
+    "start": "npm run build && electron .",
+    "test": "node --test",
+    "dist:win": "npm run check && npm run build && npm test && electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.1",
+    "typescript": "7.0.2"
+  },
+  "build": {
+    "appId": "com.legion.browser",
+    "productName": "Legion",
+    "asar": true,
+    "directories": { "output": "release" },
+    "files": ["dist/**/*", "package.json"],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "zip", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
