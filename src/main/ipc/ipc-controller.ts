@@ -68,15 +68,15 @@ export class IpcController {
 
     ipcMain.handle(IPC_CHANNELS.getGitHubPatStatus, async (event) => {
       this.assertTrustedSender(event);
-      return { hasKey: await this.githubPatStore.hasPat() };
+      return { hasPat: await this.githubPatStore.hasPat() };
     });
 
-    ipcMain.handle(IPC_CHANNELS.saveGitHubPat, async (event, key: unknown) => {
+    ipcMain.handle(IPC_CHANNELS.saveGitHubPat, async (event, pat: unknown) => {
       this.assertTrustedSender(event);
-      if (typeof key !== "string") {
+      if (typeof pat !== "string") {
         throw new TypeError("GitHub PAT должен быть текстовой строкой.");
       }
-      await this.githubPatStore.savePat(key);
+      await this.githubPatStore.savePat(pat);
     });
 
     ipcMain.handle(IPC_CHANNELS.clearGitHubPat, async (event) => {
