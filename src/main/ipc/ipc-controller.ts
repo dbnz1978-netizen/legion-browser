@@ -3,6 +3,7 @@ import type { BrowserState } from "../../shared/browser-api.js";
 import { IPC_CHANNELS } from "../../shared/ipc-channels.js";
 import { BrowserService } from "../browser/browser-service.js";
 import { NavigationService } from "../navigation/navigation-service.js";
+import { UpdateKeyStore } from "../modules/updater/update-key-store.js";
 
 const REGISTERED_CHANNELS = [
   IPC_CHANNELS.getState,
@@ -10,14 +11,18 @@ const REGISTERED_CHANNELS = [
   IPC_CHANNELS.goBack,
   IPC_CHANNELS.goForward,
   IPC_CHANNELS.reload,
-  IPC_CHANNELS.goHome
+  IPC_CHANNELS.goHome,
+  IPC_CHANNELS.getUpdateKeyStatus,
+  IPC_CHANNELS.saveUpdateKey,
+  IPC_CHANNELS.clearUpdateKey
 ];
 
 export class IpcController {
   constructor(
     private readonly toolbarContents: WebContents,
     private readonly navigation: NavigationService,
-    private readonly browser: BrowserService
+    private readonly browser: BrowserService,
+    private readonly updateKeyStore: UpdateKeyStore
   ) {}
 
   register(): void {
@@ -57,6 +62,24 @@ export class IpcController {
       this.assertTrustedSender(event);
       await this.navigation.goHome();
       return this.browser.getState();
+    });
+
+    ipcMain.handle(IPC_CHANNELS.getUpdateKeyStatus, async (event) => {
+      this.assertTrustedSender(event);
+      return { hasKey: await this.updateKeyStore.hasKey() };
+    });
+
+    ipcMain.handle(IPC_CHANNELS.saveUpdateKey, async (event, key: unknown) => {
+      this.assertTrustedSender(event);
+      if (typeof key !== "string") {
+        throw new TypeError("Ключ обновления должен быть текстовой строкой.");
+      }
+      await this.updateKeyStore.saveKey(key);
+    });
+
+    ipcMain.handle(IPC_CHANNELS.clearUpdateKey, async (event) => {
+      this.assertTrustedSender(event);
+      await this.updateKeyStore.clearKey();
     });
   }
 
