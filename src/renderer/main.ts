@@ -69,7 +69,7 @@ homeButton.addEventListener("click", () => {
 async function refreshGitHubPatStatus(): Promise<void> {
   const status = await window.legion.getGitHubPatStatus();
   githubPatStatus.textContent = status.hasPat
-    ? "GitHub PAT сохранён. Проверка доступа к репозиторию будет выполняться при запуске."
+    ? "GitHub PAT сохранён в защищённом хранилище. Проверка доступа к GitHub будет подключена следующим этапом."
     : "GitHub PAT не задан. Проверка обновлений отключена.";
   removeGitHubPatButton.disabled = !status.hasPat;
 }
@@ -91,7 +91,7 @@ async function openSettings(): Promise<void> {
     githubPatInput.focus();
   } catch (error) {
     console.error("Не удалось открыть настройки обновлений:", error);
-    githubPatStatus.textContent = "Не удалось загрузить состояние ключа.";
+    githubPatStatus.textContent = "Не удалось загрузить состояние GitHub PAT.";
   }
 }
 
@@ -108,8 +108,8 @@ closeSettingsButton.addEventListener("click", () => {
 });
 
 saveGitHubPatButton.addEventListener("click", async () => {
-  const key = githubPatInput.value.trim();
-  if (!key) {
+  const pat = githubPatInput.value.trim();
+  if (!pat) {
     githubPatStatus.textContent = "Вставьте GitHub PAT перед сохранением.";
     githubPatInput.focus();
     return;
@@ -117,13 +117,13 @@ saveGitHubPatButton.addEventListener("click", async () => {
 
   saveGitHubPatButton.disabled = true;
   try {
-    await window.legion.saveGitHubPat(key);
+    await window.legion.saveGitHubPat(pat);
     githubPatInput.value = "";
     githubPatStatus.textContent = "GitHub PAT сохранён в защищённом хранилище Windows.";
     await refreshGitHubPatStatus();
   } catch (error) {
-    console.error("Не удалось сохранить ключ обновлений:", error);
-    githubPatStatus.textContent = "Не удалось сохранить ключ. Проверьте защищённое хранилище Windows.";
+    console.error("Не удалось сохранить GitHub PAT:", error);
+    githubPatStatus.textContent = "Не удалось сохранить PAT. Проверьте защищённое хранилище Windows.";
   } finally {
     saveGitHubPatButton.disabled = false;
   }
@@ -139,8 +139,8 @@ removeGitHubPatButton.addEventListener("click", async () => {
     githubPatStatus.textContent = "GitHub PAT удалён. Проверка обновлений отключена.";
     await refreshGitHubPatStatus();
   } catch (error) {
-    console.error("Не удалось удалить ключ обновлений:", error);
-    githubPatStatus.textContent = "Не удалось удалить ключ обновлений.";
+    console.error("Не удалось удалить GitHub PAT:", error);
+    githubPatStatus.textContent = "Не удалось удалить GitHub PAT.";
     removeGitHubPatButton.disabled = false;
   }
 });
