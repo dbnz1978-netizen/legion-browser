@@ -8,5 +8,6 @@ export const IPC_CHANNELS = {
   goHome: "browser:go-home",
   getUpdateKeyStatus: "updater:get-key-status",
   saveUpdateKey: "updater:save-key",
-  clearUpdateKey: "updater:clear-key"
+  clearUpdateKey: "updater:clear-key",
+  setSettingsExpanded: "settings:set-expanded"
 } as const;
