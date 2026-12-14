@@ -3,19 +3,19 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const KEY_DIRECTORY = "updater";
-const KEY_FILE = "shared-update-key.dpapi";
+const KEY_FILE = "github-pat.dpapi";
 const MAX_KEY_LENGTH = 1024;
 
-export class UpdateKeyStore {
+export class GitHubPatStore {
   private get keyPath(): string {
     return join(app.getPath("userData"), KEY_DIRECTORY, KEY_FILE);
   }
 
-  async hasKey(): Promise<boolean> {
-    return (await this.getKey()) !== null;
+  async hasPat(): Promise<boolean> {
+    return (await this.getPat()) !== null;
   }
 
-  async getKey(): Promise<string | null> {
+  async getPat(): Promise<string | null> {
     let encrypted: Buffer;
     try {
       encrypted = await readFile(this.keyPath);
@@ -28,17 +28,17 @@ export class UpdateKeyStore {
       throw new Error("Защищённое хранилище Windows недоступно.");
     }
 
-    const key = safeStorage.decryptString(encrypted).trim();
-    return key.length > 0 ? key : null;
+    const pat = safeStorage.decryptString(encrypted).trim();
+    return pat.length > 0 ? pat : null;
   }
 
-  async saveKey(value: string): Promise<void> {
-    const key = value.trim();
-    if (key.length === 0) {
-      throw new TypeError("Ключ обновления не может быть пустым.");
+  async savePat(value: string): Promise<void> {
+    const pat = value.trim();
+    if (pat.length === 0) {
+      throw new TypeError("GitHub PAT не может быть пустым.");
     }
-    if (key.length > MAX_KEY_LENGTH) {
-      throw new RangeError("Ключ обновления превышает допустимую длину.");
+    if (pat.length > MAX_KEY_LENGTH) {
+      throw new RangeError("GitHub PAT превышает допустимую длину.");
     }
     if (!safeStorage.isEncryptionAvailable()) {
       throw new Error("Защищённое хранилище Windows недоступно.");
@@ -47,11 +47,11 @@ export class UpdateKeyStore {
     const directory = join(app.getPath("userData"), KEY_DIRECTORY);
     await mkdir(directory, { recursive: true });
 
-    const encrypted = safeStorage.encryptString(key);
+    const encrypted = safeStorage.encryptString(pat);
     await writeFile(this.keyPath, encrypted);
   }
 
-  async clearKey(): Promise<void> {
+  async clearPat(): Promise<void> {
     await rm(this.keyPath, { force: true });
   }
 }
