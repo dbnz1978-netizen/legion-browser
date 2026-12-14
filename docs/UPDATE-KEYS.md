@@ -11,7 +11,7 @@ LEGION uses one shared key for all users authorized to receive application updat
 - The browser continues to launch if the updater cannot validate the key.
 
 ## Storage
-Never hardcode the key in source code, JavaScript bundles, the EXE, GitHub Actions artifacts, or update manifests. Never commit a real key. Store the entered key using Windows-protected credential storage. Do not write it to ordinary configuration files or logs.
+Never hardcode the key in source code, JavaScript bundles, the EXE, GitHub Actions artifacts, or update manifests. Never commit a real key. The development branch stores the entered key using Electron safeStorage, which uses Windows DPAPI on Windows. The encrypted file is placed in the Electron userData directory, not the application installation folder. Do not write the raw key to ordinary configuration files or logs.
 
 ## Rotation and revocation
 Rotation affects all users. The operator revokes the old key and issues a replacement. Users enter the replacement in LEGION settings. Per-user revocation is not possible with this model.
