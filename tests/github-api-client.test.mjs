@@ -77,3 +77,38 @@ test("does not include the PAT in GitHub error messages", async () => {
     globalThis.fetch = originalFetch;
   }
 });
+
+test("finds the latest stable release and validates its ZIP asset", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(JSON.stringify({
+    tag_name: "v0.1.0",
+    draft: false,
+    prerelease: false,
+    assets: [
+      { id: 101, name: "Legion-0.1.0-win.zip", size: 1024 },
+      { id: 102, name: "Legion-0.1.0-setup.exe", size: 2048 }
+    ]
+  }), {
+    status: 200,
+    headers: { "content-type": "application/json" }
+  });
+
+  try {
+    const release = await new GitHubApiClient().getLatestStableRelease("test-pat");
+    assert.equal(release?.tag_name, "v0.1.0");
+    assert.equal(release?.assets.filter((asset) => asset.name.endsWith(".zip")).length, 1);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("returns null when no stable release has been published", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response("{}", { status: 404 });
+
+  try {
+    assert.equal(await new GitHubApiClient().getLatestStableRelease("test-pat"), null);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
