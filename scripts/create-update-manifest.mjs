@@ -5,27 +5,31 @@ import { basename, join } from "node:path";
 const releaseDir = join(process.cwd(), "release");
 const tag = process.argv[2];
 
-if (!tag || !/^v\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(tag)) {
+if (!tag || !/^v\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(tag)) {
   throw new Error("Pass a release tag such as v0.1.0.");
 }
 
 const packageJson = JSON.parse(
   await readFile(join(process.cwd(), "package.json"), "utf8")
 );
-const repository = process.env.GITHUB_REPOSITORY;
+const versionFromTag = tag.slice(1).split(/[+-]/, 1)[0];
+if (packageJson.version !== versionFromTag) {
+  throw new Error("Release tag " + tag + " does not match package.json version " + packageJson.version + ".");
+}
 
+const repository = process.env.GITHUB_REPOSITORY;
 if (!repository) {
   throw new Error("GITHUB_REPOSITORY must be set.");
 }
 
 const names = (await readdir(releaseDir))
-  .filter((name) => /\\.(exe|zip)$/i.test(name))
+  .filter((name) => /\.(exe|zip)$/i.test(name))
   .sort();
 
-if (!names.some((name) => /\\.exe$/i.test(name))) {
+if (!names.some((name) => /\.exe$/i.test(name))) {
   throw new Error("Windows installer EXE was not found in release/.");
 }
-if (!names.some((name) => /\\.zip$/i.test(name))) {
+if (!names.some((name) => /\.zip$/i.test(name))) {
   throw new Error("Windows ZIP package was not found in release/.");
 }
 
@@ -40,7 +44,7 @@ for (const name of names) {
     name: basename(name),
     size: fileStat.size,
     sha256: createHash("sha256").update(contents).digest("hex"),
-    url: `https://github.com/${repository}/releases/download/${tag}/${encodeURIComponent(name)}`
+    url: "https://github.com/" + repository + "/releases/download/" + tag + "/" + encodeURIComponent(name)
   });
 }
 
@@ -57,7 +61,7 @@ const manifest = {
 
 await writeFile(
   join(releaseDir, "update-manifest.json"),
-  `${JSON.stringify(manifest, null, 2)}\\n`,
+  JSON.stringify(manifest, null, 2) + "\n",
   "utf8"
 );
 console.log("Created release/update-manifest.json");
