@@ -19,4 +19,4 @@ An invalid, revoked, expired, or insufficiently scoped PAT never authorizes an u
 All users use one owner-issued Fine-grained PAT. It is treated as a password, stored using Electron `safeStorage` (Windows DPAPI), never hardcoded, never exposed to renderer code, and never written to logs. The app uses a fixed repository identity and HTTPS GitHub API endpoints only.
 
 ## Implementation status
-Implemented: encrypted local PAT storage and settings entry/removal. Pending: PAT validation, activation window, GitHub release client, update window, download progress, signature verification, safe installer helper, rollback, startup orchestration, and end-to-end Windows tests. The saved PAT does not yet activate update checks.
+Implemented: encrypted local PAT storage, settings entry/removal, GitHub owner/repository/release-access validation, and latest stable release discovery. Pending: dedicated activation window, startup orchestration, update window, streaming download and progress, signed-manifest or Authenticode verification, safe installer helper, rollback, and end-to-end Windows tests. The saved PAT does not yet activate update checks.
