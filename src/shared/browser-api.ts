@@ -21,5 +21,6 @@ export interface BrowserApi {
   getUpdateKeyStatus(): Promise<UpdateKeyStatus>;
   saveUpdateKey(key: string): Promise<void>;
   clearUpdateKey(): Promise<void>;
+  setSettingsExpanded(expanded: boolean): Promise<void>;
   onStateChange(callback: (state: BrowserState) => void): () => void;
 }
