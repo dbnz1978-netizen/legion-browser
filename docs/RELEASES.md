@@ -1,6 +1,9 @@
 # LEGION releases
 
-## Automated build
+## Continuous integration
+The workflow `.github/workflows/ci-windows.yml` runs on pull requests to `main` and pushes to `main`. It runs the existing full validation/test/Windows packaging command and stores EXE/ZIP build artifacts for 14 days. This is a build artifact for review, not a published update release.
+
+## Automated release
 The workflow `.github/workflows/release-windows.yml` runs on version tags matching `v*`. It builds on a Windows runner, installs Node.js 24 and dependencies, runs `npm run dist:win`, generates `release/update-manifest.json`, and publishes EXE, ZIP, and manifest assets to a GitHub Release.
 
 ## Publishing a version
