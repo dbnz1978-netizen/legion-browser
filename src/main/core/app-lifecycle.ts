@@ -4,6 +4,7 @@ import { IpcController } from "../ipc/ipc-controller.js";
 import { NavigationService } from "../navigation/navigation-service.js";
 import { WindowManager } from "../window/window-manager.js";
 import { GitHubPatStore } from "../modules/updater/update-key-store.js";
+import { GitHubApiClient } from "../modules/updater/github-api-client.js";
 
 export function startApplication(): void {
   app.setName("Легион");
@@ -35,6 +36,7 @@ export function startApplication(): void {
       navigation,
       browser,
       githubPatStore,
+      new GitHubApiClient(),
       (expanded) => windowManager.setSettingsExpanded(expanded)
     );
     ipcController.register();
