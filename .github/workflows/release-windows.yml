@@ -30,13 +30,13 @@ jobs:
       - name: Create update manifest
         shell: pwsh
         env:
-          GITHUB_REPOSITORY: \${{ github.repository }}
-        run: node scripts/create-update-manifest.mjs "\${{ github.ref_name }}"
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/create-update-manifest.mjs "${{ github.ref_name }}"
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          name: LEGION \${{ github.ref_name }}
+          name: LEGION ${{ github.ref_name }}
           generate_release_notes: true
           files: |
             release/*.exe
