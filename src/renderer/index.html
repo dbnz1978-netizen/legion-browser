@@ -54,6 +54,29 @@
       </div>
     </header>
 
+
+    <section id="settings-panel" class="settings-panel" aria-labelledby="settings-title" hidden>
+      <div class="settings-panel__header">
+        <h2 id="settings-title">Настройки обновлений</h2>
+        <button id="close-settings-button" class="settings-close-button" type="button" aria-label="Закрыть настройки">×</button>
+      </div>
+      <p id="update-key-status" class="settings-status" role="status">Проверка сохранённого ключа…</p>
+      <label class="settings-label" for="update-key-input">Общий ключ обновлений</label>
+      <input
+        id="update-key-input"
+        class="settings-key-input"
+        type="password"
+        autocomplete="new-password"
+        spellcheck="false"
+        placeholder="Введите общий ключ"
+      />
+      <div class="settings-actions">
+        <button id="save-update-key-button" class="settings-action-button" type="button">Сохранить ключ</button>
+        <button id="remove-update-key-button" class="settings-remove-button" type="button">Удалить ключ</button>
+      </div>
+      <p class="settings-hint">Без сохранённого ключа проверка обновлений отключена. Ключ хранится в защищённом хранилище Windows.</p>
+    </section>
+
     <script type="module" src="./main.js"></script>
   </body>
 </html>
