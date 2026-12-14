@@ -52,6 +52,7 @@ addressForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const address = addressInput.value.trim();
   if (!address) return;
+  addressInput.blur();
   void runCommand(() => window.legion.navigate(address));
 });
 

@@ -6,7 +6,8 @@
   "main": "dist/main/index.js",
   "engines": { "node": ">=24.0.0" },
   "scripts": {
-    "clean": "node -e \"const fs = require('node:fs'); for (const p of ['dist', 'release']) fs.rmSync(p, { recursive: true, force: true });\"",
+    "clean": "node -e \"const fs = require('node:fs'); fs.rmSync('dist', { recursive: true, force: true });\"",
+    "clean:release": "node -e \"const fs = require('node:fs'); fs.rmSync('release', { recursive: true, force: true });\"",
     "build:main": "tsc -p tsconfig.main.json",
     "build:renderer": "tsc -p tsconfig.renderer.json && node scripts/copy-assets.mjs",
     "build": "npm run clean && npm run build:main && npm run build:renderer",
@@ -15,7 +16,7 @@
     "check": "npm run typecheck:main && npm run typecheck:renderer",
     "start": "npm run build && electron .",
     "test": "node --test",
-    "dist:win": "npm run check && npm run build && npm test && electron-builder --win --x64 --publish never"
+    "dist:win": "npm run check && npm run build && npm test && npm run clean:release && electron-builder --win --x64 --publish never"
   },
   "devDependencies": {
     "@types/node": "24.19.4",
