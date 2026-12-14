@@ -29,6 +29,9 @@ const browserApi: BrowserApi = {
   clearUpdateKey: () =>
     ipcRenderer.invoke(IPC_CHANNELS.clearUpdateKey),
 
+  setSettingsExpanded: (expanded) =>
+    ipcRenderer.invoke(IPC_CHANNELS.setSettingsExpanded, expanded),
+
   onStateChange: (callback) => {
     const listener = (_event: Electron.IpcRendererEvent, state: BrowserState): void => {
       callback(state);
