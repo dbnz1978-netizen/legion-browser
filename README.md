@@ -69,6 +69,7 @@ npm start
 - [Архитектура](docs/ARCHITECTURE.md)
 - [Система обновления](docs/UPDATER.md)
 - [Общий ключ обновления](docs/UPDATE-KEYS.md)
+- [Сервис проверки ключа и доступа к релизам](docs/UPDATE-SERVICE.md)
 - [Публикация релизов](docs/RELEASES.md)
 - [Сборка](docs/BUILD.md)
 - [План тестирования](docs/TESTING.md)
