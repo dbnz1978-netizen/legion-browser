@@ -1,11 +1,13 @@
 import { BaseWindow, WebContentsView, type WebContents } from "electron";
 import { join } from "node:path";
 
-const TOOLBAR_HEIGHT = 106;
+const TOOLBAR_HEIGHT = 85;
+const SETTINGS_TOOLBAR_HEIGHT = 280;
 
 export class WindowManager {
   private readonly mainWindow: BaseWindow;
   private readonly toolbarView: WebContentsView;
+  private settingsExpanded = false;
 
   constructor(
     private readonly pageView: WebContentsView,
@@ -51,6 +53,11 @@ export class WindowManager {
     return this.toolbarView.webContents;
   }
 
+  setSettingsExpanded(expanded: boolean): void {
+    this.settingsExpanded = expanded;
+    this.layoutViews();
+  }
+
   async loadToolbar(): Promise<void> {
     await this.toolbarView.webContents.loadFile(
       join(__dirname, "../../renderer/index.html")
@@ -63,7 +70,10 @@ export class WindowManager {
     if (this.mainWindow.isDestroyed()) return;
 
     const [width, height] = this.mainWindow.getContentSize();
-    const toolbarHeight = Math.min(TOOLBAR_HEIGHT, height);
+    const requestedToolbarHeight = this.settingsExpanded
+      ? SETTINGS_TOOLBAR_HEIGHT
+      : TOOLBAR_HEIGHT;
+    const toolbarHeight = Math.min(requestedToolbarHeight, height);
 
     this.toolbarView.setBounds({
       x: 0,
