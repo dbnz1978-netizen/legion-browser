@@ -206,18 +206,19 @@ body {
   display: none;
 }
 
+
 .settings-panel {
   position: absolute;
   z-index: 20;
   top: 70px;
   right: 20px;
   width: min(420px, calc(100% - 40px));
-  padding: 18px;
-  border: 1px solid #d8dee8;
-  border-radius: 14px;
-  background: #ffffff;
-  color: #202938;
-  box-shadow: 0 14px 38px rgb(0 0 0 / 28%);
+  padding: 20px;
+  border: 1px solid #343943;
+  border-radius: 15px;
+  background: #17191e;
+  color: #f4f5f7;
+  box-shadow: 0 18px 48px rgb(0 0 0 / 48%);
 }
 
 .settings-panel__header {
@@ -225,95 +226,108 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .settings-panel__header h2 {
   margin: 0;
+  color: #f4f5f7;
   font-size: 16px;
   font-weight: 700;
 }
 
 .settings-close-button {
-  width: 28px;
-  height: 28px;
-  border: 0;
-  border-radius: 7px;
-  background: #eef1f6;
-  color: #354153;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #3a3e47;
+  border-radius: 8px;
+  background: #252830;
+  color: #d7d9df;
   font-size: 21px;
   line-height: 1;
   cursor: pointer;
 }
 
+.settings-close-button:hover {
+  background: #343943;
+  color: #ffffff;
+}
+
 .settings-status {
   min-height: 34px;
-  margin: 0 0 14px;
-  color: #526176;
+  margin: 0 0 16px;
+  color: #a1a6b1;
   font-size: 12px;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .settings-label {
   display: block;
-  margin-bottom: 6px;
-  color: #354153;
-  font-size: 12px;
-  font-weight: 650;
+  margin-bottom: 7px;
+  color: #d7d9df;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .settings-key-input {
   width: 100%;
-  height: 38px;
-  padding: 0 11px;
-  border: 1px solid #cbd3df;
-  border-radius: 8px;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #3a3e47;
+  border-radius: 9px;
   outline: 0;
-  background: #ffffff;
-  color: #202938;
+  background: #252830;
+  color: #f4f5f7;
   font: inherit;
   font-size: 13px;
 }
 
+.settings-key-input::placeholder {
+  color: #777e8b;
+}
+
 .settings-key-input:focus {
-  border-color: #7699ce;
-  box-shadow: 0 0 0 3px rgb(118 153 206 / 18%);
+  border-color: #d4a72c;
+  box-shadow: 0 0 0 3px rgb(212 167 44 / 16%);
 }
 
 .settings-actions {
   display: flex;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 13px;
 }
 
 .settings-action-button,
 .settings-remove-button {
-  min-height: 34px;
-  padding: 0 12px;
+  min-height: 36px;
+  padding: 0 13px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 9px;
   font: inherit;
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .settings-action-button {
-  background: #dce8fb;
-  color: #1e3455;
+  background: #d4a72c;
+  color: #17191e;
 }
 
 .settings-action-button:hover:not(:disabled) {
-  background: #c9dcf9;
+  background: #e3ba4c;
 }
 
 .settings-remove-button {
-  background: #f1f3f6;
-  color: #4b5667;
+  background: #2b2f38;
+  color: #c4c7ce;
 }
 
 .settings-remove-button:hover:not(:disabled) {
-  background: #e5e9ef;
+  background: #383d47;
+  color: #ffffff;
 }
 
 .settings-action-button:disabled,
@@ -323,8 +337,9 @@ body {
 }
 
 .settings-hint {
-  margin: 12px 0 0;
-  color: #7b8594;
+  margin: 13px 0 0;
+  color: #858b98;
   font-size: 11px;
-  line-height: 1.4;
+  line-height: 1.5;
 }
+
