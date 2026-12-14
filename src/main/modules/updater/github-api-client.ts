@@ -62,9 +62,12 @@ export class GitHubApiClient {
     }
 
     if (
+      !release ||
+      typeof release.tag_name !== "string" ||
+      !Array.isArray(release.assets) ||
       release.draft ||
       release.prerelease ||
-      !/^v?\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(release.tag_name)
+      !/^v?\d+\\.\d+\\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(release.tag_name)
     ) {
       throw new Error("Последний GitHub Release имеет неподдерживаемый формат.");
     }
