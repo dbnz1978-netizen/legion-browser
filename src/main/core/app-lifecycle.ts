@@ -1,10 +1,11 @@
-import { app } from "electron";
+import { app, dialog } from "electron";
 import { BrowserService } from "../browser/browser-service.js";
 import { IpcController } from "../ipc/ipc-controller.js";
 import { NavigationService } from "../navigation/navigation-service.js";
 import { WindowManager } from "../window/window-manager.js";
 import { GitHubPatStore } from "../modules/updater/update-key-store.js";
 import { GitHubApiClient } from "../modules/updater/github-api-client.js";
+import { checkForStartupUpdate } from "../modules/updater/startup-update-checker.js";
 
 export function startApplication(): void {
   app.setName("Легион");
@@ -68,7 +69,40 @@ export function startApplication(): void {
   });
 
   void app.whenReady()
-    .then(createWindow)
+    .then(async () => {
+      try {
+        const result = await checkForStartupUpdate(
+          app.getVersion(),
+          new GitHubPatStore(),
+          new GitHubApiClient()
+        );
+
+        if (result.status === "update-available") {
+          await dialog.showMessageBox({
+            type: "info",
+            title: "Доступно обновление LEGION",
+            message: "Найдена новая версия LEGION: " + result.latestVersion,
+            detail: "Сейчас будет запущена установленная версия. Загрузка и безопасная установка обновления будут подключены следующим этапом.",
+            buttons: ["Продолжить"],
+            defaultId: 0,
+            noLink: true
+          });
+        }
+      } catch (error) {
+        console.warn("Проверка обновлений LEGION не выполнена. Запускается текущая версия.", error);
+        await dialog.showMessageBox({
+          type: "warning",
+          title: "Проверка обновлений",
+          message: "Не удалось проверить обновления LEGION.",
+          detail: error instanceof Error ? error.message : "Неизвестная ошибка. Текущая версия будет запущена без обновления.",
+          buttons: ["Продолжить"],
+          defaultId: 0,
+          noLink: true
+        });
+      }
+
+      createWindow();
+    })
     .catch((error: unknown) => {
       console.error("Не удалось запустить Легион:", error);
       app.quit();
