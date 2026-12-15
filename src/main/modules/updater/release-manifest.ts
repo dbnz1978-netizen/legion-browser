@@ -20,14 +20,14 @@ export interface ValidatedUpdateManifest {
   };
 }
 
-const VERSION_PATTERN = /^v?(\\d+)\\.(\\d+)\\.(\\d+)(?:[-+]([0-9A-Za-z.-]+))?$/;
+const VERSION_PATTERN = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/;
 
 export function compareVersions(left: string, right: string): number {
   const a = parseVersion(left);
   const b = parseVersion(right);
-  for (let index = 0; index < 3; index += 1) {
-    if (a[index] !== b[index]) return a[index] > b[index] ? 1 : -1;
-  }
+  if (a[0] !== b[0]) return a[0] > b[0] ? 1 : -1;
+  if (a[1] !== b[1]) return a[1] > b[1] ? 1 : -1;
+  if (a[2] !== b[2]) return a[2] > b[2] ? 1 : -1;
   if (a[3] === b[3]) return 0;
   if (a[3] === null) return 1;
   if (b[3] === null) return -1;
