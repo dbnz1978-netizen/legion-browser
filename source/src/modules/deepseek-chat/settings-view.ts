@@ -210,7 +210,7 @@ export class SettingsView {
       cacheTotal > 0 && cachePercent !== null
         ? `Кэш: ${formatPercent(cachePercent)} · попадание ${formatTokens(
             usage.cacheHitTokens
-          )} из ${formatCount(cacheTotal, "токена", "токенов", "токенов")}`
+          )} из ${formatCount(cacheTotal, "токен", "токена", "токенов")}`
         : "Кэш: —";
     const note = createElement("p", "settings-hint");
     note.textContent = "Локальный учёт по полю usage из ответов DeepSeek.";

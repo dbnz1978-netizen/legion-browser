@@ -76,7 +76,7 @@ export class ChatStore {
     this.stateValue.usage.promptTokens += usage.promptTokens;
     this.stateValue.usage.completionTokens += usage.completionTokens;
     this.stateValue.usage.totalTokens += usage.totalTokens;
-    this.stateValue.usage.requests += 1;
+    this.stateValue.usage.requests += usage.requests ?? 1;
     this.stateValue.usage.cacheHitTokens += usage.cacheHitTokens;
     this.stateValue.usage.cacheMissTokens += usage.cacheMissTokens;
   }

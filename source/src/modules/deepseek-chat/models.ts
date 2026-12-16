@@ -20,8 +20,11 @@ export function effortLabel(value: string): string {
 }
 
 export function getEffortOptions(model: DeepSeekModel | null): EffortOption[] {
-  const levels = model?.effort?.supportedLevels.length
-    ? model.effort.supportedLevels
+  const advertised = model?.effort?.supportedLevels.filter(
+    (level) => level !== "none"
+  );
+  const levels = advertised?.length
+    ? advertised
     : ["low", "high", "max"];
   return levels.map((level) => ({ value: level, label: effortLabel(level) }));
 }

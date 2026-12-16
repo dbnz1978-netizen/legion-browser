@@ -141,6 +141,18 @@ test("DeepSeek module builds requests and parses model metadata", async () => {
 
   const models = await apiModule.fetchModels(host);
   assert.equal(models[0].id, "deepseek-flash");
+  assert.deepEqual(
+    modelModule
+      .getEffortOptions({
+        ...models[0],
+        effort: {
+          supportedLevels: ["none", "high"],
+          defaultLevel: "none"
+        }
+      })
+      .map((option) => option.value),
+    ["high"]
+  );
   assert.deepEqual(models[0].effort.supportedLevels, ["low", "high", "max"]);
   assert.deepEqual(modelModule.getEffortOptions(models[0]), [
     { value: "low", label: "Низкое" },
@@ -203,6 +215,20 @@ test("DeepSeek module builds requests and parses model metadata", async () => {
       content: "Незавершённый ответ",
       attachments: [],
       status: "streaming",
+      reasoning: ""
+    },
+    {
+      role: "assistant",
+      content: "Остановленный ответ",
+      attachments: [],
+      status: "stopped",
+      reasoning: ""
+    },
+    {
+      role: "assistant",
+      content: "Ответ с ошибкой",
+      attachments: [],
+      status: "error",
       reasoning: ""
     },
     {

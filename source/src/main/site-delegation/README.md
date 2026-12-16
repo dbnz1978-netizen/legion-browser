@@ -255,4 +255,4 @@ ChatGPT:
   «Делегирование бесплатным чатам (site)» и «Перенос профилей сайтов в
   `data/sites`») и `tasks/site-ask-benchmark.md`.
 
-Запуск: `npm test` (209/209) и `npm run typecheck`.
+Запуск: `npm test` (211/211) и `npm run typecheck`.

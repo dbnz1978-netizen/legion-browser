@@ -6,8 +6,8 @@
 - Эталонный макет: `design/mockups/legion-browser-ui-v3.png`
 - Предпросмотр бокового блока: `design/mockups/legion-browser-sidebar-preview.png`
 - Снимок собранного приложения: `design/screenshots/legion-browser-implemented.png`
-- Модуль DeepSeek: `modules/deepseek-chat-1.1.1.zip`
-- Модуль в готовой версии: `release/modules/deepseek-chat-1.1.1.zip`
+- Модуль DeepSeek: `modules/deepseek-chat-1.1.2.zip`
+- Модуль в готовой версии: `release/modules/deepseek-chat-1.1.2.zip`
 - Профили сайтов: `<data>/sites/<id>/profile.json` и `skill.md` (шаблоны — в `source/site-templates/`)
 
 ## Устройство

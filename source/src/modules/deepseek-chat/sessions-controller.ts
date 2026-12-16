@@ -116,7 +116,9 @@ export class SessionsController {
       return;
     }
     this.clearRenameSync();
-    this.callbacks.beforeSessionChange();
+    if (this.store.state.activeSessionId !== null) {
+      this.callbacks.beforeSessionChange();
+    }
     this.store.selectSession(null);
     this.store.saveSoon();
     this.close();
@@ -164,6 +166,7 @@ export class SessionsController {
   }
 
   private openSession(session: ChatSession): void {
+    if (this.store.state.activeSessionId === session.id) return;
     this.clearRenameSync();
     this.callbacks.beforeSessionChange();
     this.store.selectSession(session.id);

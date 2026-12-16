@@ -10,6 +10,7 @@ import {
   buildApiMessages,
   classifyAttachment,
   deleteFile,
+  MAX_ATTACHMENT_BYTES,
   streamChat,
   uploadFile
 } from "./deepseek-api.js";
@@ -21,6 +22,7 @@ import type { ChatMessage, ChatUsage } from "./types.js";
 import { errorText } from "./ui.js";
 
 const MAX_TOOL_RESULT_CHARS = 60_000;
+const MAX_TOOL_IMAGES = 10;
 
 interface ToolCallBuffer {
   index: number;
@@ -94,8 +96,12 @@ export class ChatGeneration {
   private async run(): Promise<void> {
     let setup: AgentSetup | null = null;
     if (typeof this.host.getAgentSetup === "function") {
-      const value = await this.host.getAgentSetup();
-      if (value && value.bridgeVersion >= 2) setup = value;
+      try {
+        const value = await this.host.getAgentSetup();
+        if (value && value.bridgeVersion >= 2) setup = value;
+      } catch {
+        setup = null;
+      }
     }
     const tools: AgentToolDefinition[] = setup?.tools ?? [];
     const apiMessages: unknown[] = [...buildApiMessages(this.messages)];
@@ -317,7 +323,23 @@ export class ChatGeneration {
   ): Promise<void> {
     if (!this.supportsImages) return;
     const fileIds: string[] = [];
+    let skipped = 0;
     for (const image of images) {
+      if (fileIds.length >= MAX_TOOL_IMAGES) {
+        skipped += 1;
+        continue;
+      }
+      let bytes: number;
+      try {
+        bytes = atob(image.dataBase64).length;
+      } catch {
+        skipped += 1;
+        continue;
+      }
+      if (bytes > MAX_ATTACHMENT_BYTES) {
+        skipped += 1;
+        continue;
+      }
       try {
         const purpose = classifyAttachment(image.name, image.mimeType).purpose;
         const fileId = await uploadFile(
@@ -333,15 +355,33 @@ export class ChatGeneration {
         fileIds.push(fileId);
       } catch {
         // A failed image upload must not destroy the text tool result.
+        skipped += 1;
       }
     }
-    if (!fileIds.length) return;
+    if (!fileIds.length) {
+      if (skipped > 0) {
+        apiMessages.push({
+          role: "user",
+          content: [
+            {
+              type: "text",
+              text: `Изображения от инструментов (${skipped}) не приложены из-за лимита вложений. Продолжай по текстовым результатам.`
+            }
+          ]
+        });
+      }
+      return;
+    }
     apiMessages.push({
       role: "user",
       content: [
         {
           type: "text",
-          text: "Скриншоты, полученные инструментом page.screenshot. Используй их для выполнения текущей задачи и продолжи."
+          text:
+            "Изображения, полученные от инструментов. Используй их для выполнения текущей задачи и продолжи." +
+            (skipped > 0
+              ? ` Часть изображений (${skipped}) не приложена из-за лимита вложений.`
+              : "")
         },
         ...fileIds.map((fileId) => ({ type: "file", file_id: fileId }))
       ]
@@ -360,8 +400,14 @@ export class ChatGeneration {
     }
     if (setup.instructions.trim()) parts.push(setup.instructions.trim());
     if (setup.skills.length) {
+      const knowledgeTool = setup.tools.find(
+        (tool) => tool.name === "knowledge"
+      );
+      const readHint = knowledgeTool
+        ? "полный текст получай через инструмент knowledge (действие read) по id"
+        : "полный текст получай доступным тебе инструментом по id";
       parts.push(
-        "Доступные skills (полный текст получай через knowledge.read по id):\n" +
+        `Доступные skills (${readHint}):\n` +
           setup.skills
             .map(
               (skill) =>
@@ -375,7 +421,7 @@ export class ChatGeneration {
 
   private addUsage(usage: ChatUsage): void {
     if (!this.assistant.usage) {
-      this.assistant.usage = { ...usage };
+      this.assistant.usage = { ...usage, requests: usage.requests ?? 1 };
       return;
     }
     const current = this.assistant.usage;
@@ -385,5 +431,6 @@ export class ChatGeneration {
     current.reasoningTokens += usage.reasoningTokens;
     current.cacheHitTokens += usage.cacheHitTokens;
     current.cacheMissTokens += usage.cacheMissTokens;
+    current.requests = (current.requests ?? 1) + (usage.requests ?? 1);
   }
 }

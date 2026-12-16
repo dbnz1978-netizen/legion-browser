@@ -194,7 +194,7 @@ allowlist. Внешние страницы сайтов не являются л
 
 Отдельных модульных тестов для `ToolRegistry` и большинства доменов tools нет;
 для `page` проверяются инструмент и журнал, для `site` — реестр, профиль,
-сервис и инструмент. `npm test` — 209/209 тестов, `npm run typecheck`
+сервис и инструмент. `npm test` — 211/211 тестов, `npm run typecheck`
 проходит. Живые сценарии `tabs.open`, `sandbox.run`, `cancelTool`, работа
 `page` и `site.ask` проверены вручную и описаны в `source/docs/TESTING.md`.
 

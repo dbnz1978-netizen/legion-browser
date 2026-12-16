@@ -4,7 +4,6 @@ export interface DeepSeekStreamEvent {
   content: string;
   reasoning: string;
   toolCalls: DeepSeekToolCallDelta[];
-  finishReason: string | null;
   usage: ChatUsage | null;
   done: boolean;
   error: string;
@@ -51,7 +50,6 @@ function parseLine(line: string): DeepSeekStreamEvent | null {
       content: "",
       reasoning: "",
       toolCalls: [],
-      finishReason: null,
       usage: null,
       done: true,
       error: ""
@@ -69,7 +67,6 @@ function parseLine(line: string): DeepSeekStreamEvent | null {
       content: "",
       reasoning: "",
       toolCalls: [],
-      finishReason: null,
       usage: null,
       done: false,
       error: "DeepSeek вернул повреждённый поток."
@@ -94,8 +91,6 @@ function parseLine(line: string): DeepSeekStreamEvent | null {
         ? delta.reasoning_content
         : "",
     toolCalls: parseToolCalls(delta.tool_calls),
-    finishReason:
-      typeof choice?.finish_reason === "string" ? choice.finish_reason : null,
     usage: parseUsage(parsed.usage),
     done: false,
     error: typeof error === "string" ? error : ""

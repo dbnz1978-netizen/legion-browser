@@ -123,6 +123,7 @@ test("DeepSeek sends tools and returns tool results to the next model round", as
   assert.equal(assistant.status, "complete");
   assert.equal(assistant.content, "Вкладок пять.");
   assert.equal(assistant.usage?.totalTokens, 41);
+  assert.equal(assistant.usage?.requests, 2);
   assert.equal(requests.length, 2);
   assert.equal(requests[0].body.tools[0].function.name, "tabs");
   assert.equal(requests[0].body.messages[0].role, "system");
@@ -338,4 +339,145 @@ test("DeepSeek tool loop has no fixed round limit", async () => {
   assert.equal(assistant.status, "complete");
   assert.equal(assistant.content, "Готово.");
   assert.equal(round, 46);
+});
+
+test("DeepSeek falls back to ordinary chat when getAgentSetup fails", async () => {
+  const host = {
+    async getAgentSetup() {
+      throw new Error("agent setup unavailable");
+    },
+    async stream(request, requestId, onChunk) {
+      onChunk(
+        sse({
+          choices: [
+            { delta: { content: "Обычный ответ." }, finish_reason: "stop" }
+          ]
+        })
+      );
+      onChunk("data: [DONE]\n\n");
+      return { status: 200, ok: true, statusText: "OK", bodyText: "" };
+    },
+    async cancelStream() {},
+    async cancelTool() {}
+  };
+  const user = message("user", "Привет.");
+  const assistant = message("assistant", "", "pending");
+  const generation = new ChatGeneration(
+    host,
+    "request-fallback",
+    "deepseek-flash",
+    "high",
+    [user, assistant],
+    assistant,
+    () => {}
+  );
+  await generation.start();
+  assert.equal(assistant.status, "complete");
+  assert.equal(assistant.content, "Обычный ответ.");
+});
+
+test("DeepSeek limits tool images to ten per tool message", async () => {
+  const requests = [];
+  let uploads = 0;
+  let round = 0;
+  const host = {
+    async getAgentSetup() {
+      return {
+        bridgeVersion: 2,
+        instructions: "Use tools.",
+        skills: [],
+        tools: [
+          { name: "page", description: "Page", parameters: { type: "object" } }
+        ]
+      };
+    },
+    async stream(request, requestId, onChunk) {
+      requests.push({ body: request.body, requestId });
+      round += 1;
+      if (round === 1) {
+        onChunk(
+          sse({
+            choices: [
+              {
+                delta: {
+                  tool_calls: [
+                    {
+                      index: 0,
+                      id: "call_images",
+                      type: "function",
+                      function: { name: "page", arguments: "{}" }
+                    }
+                  ]
+                },
+                finish_reason: "tool_calls"
+              }
+            ]
+          })
+        );
+      } else {
+        onChunk(
+          sse({
+            choices: [
+              { delta: { content: "Готово." }, finish_reason: "stop" }
+            ]
+          })
+        );
+      }
+      onChunk("data: [DONE]\n\n");
+      return { status: 200, ok: true, statusText: "OK", bodyText: "" };
+    },
+    async callTool() {
+      return {
+        ok: true,
+        data: {},
+        images: Array.from({ length: 11 }, (_, index) => ({
+          name: `shot-${index}.png`,
+          mimeType: "image/png",
+          dataBase64: "QUJD"
+        }))
+      };
+    },
+    async request(request) {
+      if (request.method === "POST" && request.path === "/files") {
+        uploads += 1;
+        return {
+          status: 200,
+          ok: true,
+          statusText: "OK",
+          bodyText: JSON.stringify({ id: `file-${uploads}` })
+        };
+      }
+      if (request.method === "DELETE") {
+        return { status: 200, ok: true, statusText: "OK", bodyText: "" };
+      }
+      return { status: 404, ok: false, statusText: "Not Found", bodyText: "" };
+    },
+    async cancelStream() {},
+    async cancelTool() {}
+  };
+  const user = message("user", "Посмотри изображения.");
+  const assistant = message("assistant", "", "pending");
+  const generation = new ChatGeneration(
+    host,
+    "request-images",
+    "deepseek-flash",
+    "high",
+    [user, assistant],
+    assistant,
+    () => {},
+    true
+  );
+  await generation.start();
+  assert.equal(assistant.status, "complete");
+  assert.equal(uploads, 10);
+  const last = requests[1].body.messages.at(-1);
+  assert.equal(last.role, "user");
+  assert.equal(
+    last.content.filter((part) => part.type === "file").length,
+    10
+  );
+  assert.match(
+    last.content.find((part) => part.type === "text").text,
+    /не приложена/
+  );
 });

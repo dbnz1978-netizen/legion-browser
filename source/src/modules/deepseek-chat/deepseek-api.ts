@@ -138,11 +138,7 @@ export function buildApiMessages(messages: ChatMessage[]): unknown[] {
   const result: unknown[] = [];
   for (const message of messages) {
     if (message.role === "assistant") {
-      if (
-        message.status === "pending" ||
-        message.status === "streaming" ||
-        !message.content
-      ) {
+      if (message.status !== "complete" || !message.content) {
         continue;
       }
       result.push({ role: "assistant", content: message.content });

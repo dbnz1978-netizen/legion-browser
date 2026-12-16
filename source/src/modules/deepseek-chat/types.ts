@@ -13,6 +13,8 @@ export interface ChatUsage {
   reasoningTokens: number;
   cacheHitTokens: number;
   cacheMissTokens: number;
+  /** Число запросов API с usage, суммированных в этом сообщении. */
+  requests?: number;
 }
 
 export interface ChatAttachment {
@@ -76,7 +78,7 @@ export interface PendingAttachment {
   size: number;
   kind: ChatAttachment["kind"];
   purpose: ChatAttachment["purpose"];
-  status: "uploading" | "ready" | "error";
+  status: "uploading" | "ready";
   fileId: string;
   previewUrl: string;
 }

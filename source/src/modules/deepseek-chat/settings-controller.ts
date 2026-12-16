@@ -106,6 +106,8 @@ export class SettingsController {
   }
 
   hasSelectedModel(): boolean {
+    if (!this.selectedModel.trim()) return false;
+    if (!this.models.length) return true;
     return this.models.some((model) => model.id === this.selectedModel);
   }
 
@@ -124,9 +126,29 @@ export class SettingsController {
     this.view.open();
     this.view.setKeyStatus(this.hasKeyValue, this.keyHintValue);
     this.updateViews();
+    void this.refreshKeyStatus();
     if (!this.hasKeyValue) return;
     if (!this.modelsLoading) void this.refreshModels();
     if (!this.balanceLoading) void this.refreshBalance();
+  }
+
+  private async refreshKeyStatus(): Promise<void> {
+    if (typeof this.host.getKeyStatus !== "function") return;
+    try {
+      const status = await this.host.getKeyStatus();
+      const hadKey = this.hasKeyValue;
+      this.hasKeyValue = status.hasKey;
+      this.keyHintValue = status.hint;
+      this.view.setKeyStatus(status.hasKey, status.hint);
+      this.updateViews();
+      this.callbacks.onChanged();
+      if (!hadKey && status.hasKey) {
+        void this.refreshModels();
+        void this.refreshBalance();
+      }
+    } catch {
+      // The key status is refreshed on the next settings open.
+    }
   }
 
   async refreshModels(): Promise<void> {

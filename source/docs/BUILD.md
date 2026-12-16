@@ -84,7 +84,7 @@ HTML/CSS, упаковку модулей, тесты, очистку `release/`
 собирает архив:
 
 ```text
-modules/deepseek-chat-1.1.1.zip
+modules/deepseek-chat-1.1.2.zip
 ```
 
 Архив содержит только runtime-файлы, `module.json`, `package.json` и
@@ -116,7 +116,7 @@ modules/deepseek-chat-1.1.1.zip
       resources/app.asar     приложение
       ...                    runtime Electron
     modules/
-      deepseek-chat-1.1.1.zip  переносимый модуль
+      deepseek-chat-1.1.2.zip  переносимый модуль
 ```
 
 Пользовательские данные создаются рядом с `ЛЕГИОН.exe` в папке `data/` при

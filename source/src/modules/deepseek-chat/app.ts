@@ -98,7 +98,13 @@ export class DeepSeekChatApp {
       this.sessions.selectSessionById(requestedSession || null);
     }
     this.host.onSelectSession((sessionId, requestId) => {
-      this.sessions.selectSessionById(sessionId);
+      const reportingEnabled = this.reportingEnabled;
+      this.reportingEnabled = false;
+      try {
+        this.sessions.selectSessionById(sessionId);
+      } finally {
+        this.reportingEnabled = reportingEnabled;
+      }
       this.reportActiveSession(requestId, true);
     });
     this.reportingEnabled = true;

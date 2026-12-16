@@ -102,10 +102,6 @@ export class ComposerView {
     this.updateControls();
   }
 
-  getText(): string {
-    return this.input.value;
-  }
-
   clearInput(): void {
     this.input.value = "";
     this.updateControls();
