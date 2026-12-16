@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none';"
+  >
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepSeek</title>
+  <link rel="icon" type="image/svg+xml" href="./icons/deepseek-mark.svg">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/sessions.css">
+  <link rel="stylesheet" href="./styles/files.css">
+  <link rel="stylesheet" href="./styles/chat.css">
+  <link rel="stylesheet" href="./styles/messages.css">
+  <link rel="stylesheet" href="./styles/composer.css">
+  <link rel="stylesheet" href="./styles/settings.css">
+  <link rel="stylesheet" href="./styles/dialogs.css">
+  <link rel="stylesheet" href="./styles/responsive.css">
+</head>
+<body>
+  <div class="deepseek-app" id="app">
+    <aside class="sessions-panel" id="sessions-panel" aria-label="Сессии">
+      <div class="sessions-head">
+        <div class="sessions-head-title">
+          <button class="icon-button sessions-collapse" id="sessions-collapse" type="button" title="Свернуть сессии" aria-label="Свернуть сессии" aria-controls="sessions-panel" aria-expanded="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3.5" y="4.5" width="17" height="15" rx="2"/>
+              <path d="M9.5 4.5v15M15 9.5 12.5 12l2.5 2.5"/>
+            </svg>
+          </button>
+          <h2>Сессии</h2>
+        </div>
+        <div class="sessions-head-actions">
+          <button class="icon-button sessions-close" id="sessions-close" type="button" title="Закрыть сессии" aria-label="Закрыть сессии">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18"/>
+            </svg>
+          </button>
+          <button class="new-session-button" id="new-session" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span>Новый чат</span>
+          </button>
+        </div>
+      </div>
+      <div class="sessions-list" id="sessions-list" role="list"></div>
+      <div class="sessions-empty" id="sessions-empty" hidden>
+        Сессий пока нет. Начните новый разговор.
+      </div>
+    </aside>
+    <div class="sessions-backdrop" id="sessions-backdrop" hidden></div>
+
+    <main class="chat-pane">
+      <header class="chat-header">
+        <button class="icon-button sessions-expand" id="sessions-expand" type="button" title="Показать сессии" aria-label="Показать сессии" aria-controls="sessions-panel" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.5" y="4.5" width="17" height="15" rx="2"/>
+            <path d="M9.5 4.5v15M12.5 9.5 15 12l-2.5 2.5"/>
+          </svg>
+        </button>
+        <button class="icon-button sessions-toggle" id="sessions-toggle" type="button" title="Сессии" aria-label="Открыть сессии">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+        <button class="icon-button" id="manager-button" type="button" title="К интеллектам" aria-label="К интеллектам">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M11 6l-6 6 6 6"/>
+          </svg>
+        </button>
+        <div class="chat-heading">
+          <h1 id="instance-name">DeepSeek</h1>
+          <span id="session-title">Новый чат</span>
+        </div>
+        <button class="icon-button" id="settings-button" type="button" title="Настройки DeepSeek" aria-label="Настройки DeepSeek">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+            <path d="M19.4 13.5a7.9 7.9 0 0 0 0-3l1.8-1.4-1.8-3.1-2.2.9a8.2 8.2 0 0 0-2.6-1.5L14.2 3h-4.4l-.4 2.4a8.2 8.2 0 0 0-2.6 1.5l-2.2-.9-1.8 3.1 1.8 1.4a7.9 7.9 0 0 0 0 3L2.8 15.9l1.8 3.1 2.2-.9a8.2 8.2 0 0 0 2.6 1.5l.4 2.4h4.4l.4-2.4a8.2 8.2 0 0 0 2.6-1.5l2.2.9 1.8-3.1-1.8-1.4Z"/>
+          </svg>
+        </button>
+      </header>
+
+      <section class="chat-body" id="chat-body">
+        <div class="chat-welcome" id="chat-welcome">
+          <div class="welcome-mark" aria-hidden="true">
+            <img src="./icons/deepseek-mark.svg" alt="">
+          </div>
+          <h2 id="welcome-title">Чат DeepSeek</h2>
+          <p>Выберите сессию или начните новый разговор. История сохраняется локально.</p>
+          <div class="welcome-chips">
+            <span>Модели DeepSeek</span>
+            <span>Стриминг ответа</span>
+            <span>Вложения</span>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-area">
+        <div class="chat-statusbar" id="chat-statusbar">
+          <button class="status-chip" id="balance-chip" type="button" title="Открыть настройки DeepSeek">Баланс: —</button>
+          <span class="status-text" id="token-status">Токены: 0</span>
+          <span class="status-text status-model" id="model-status"></span>
+        </div>
+        <div class="pending-files" id="pending-files" aria-live="polite"></div>
+        <div
+          class="composer-resize-handle"
+          id="composer-resize-handle"
+          role="separator"
+          aria-orientation="horizontal"
+          aria-label="Изменить высоту поля ввода"
+          title="Потяните, чтобы изменить высоту поля ввода"
+        >
+          <svg viewBox="0 0 24 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M5 3h14M5 7h14"/>
+          </svg>
+        </div>
+        <div class="composer-input-shell">
+          <textarea id="prompt-input" class="prompt-input" rows="1" placeholder="Сообщение DeepSeek" spellcheck="true"></textarea>
+          <div class="composer-input-actions">
+            <button class="icon-button" id="attach-button" type="button" title="Прикрепить файлы" aria-label="Прикрепить файлы">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 12.5 5.8-5.8a3.4 3.4 0 0 1 4.8 4.8l-8 8a5.2 5.2 0 0 1-7.4-7.4l8.1-8.1"/>
+              </svg>
+            </button>
+            <button class="icon-button" id="folder-button" type="button" title="Выбор папки пока не реализован" aria-label="Выбор папки пока не реализован" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"/>
+              </svg>
+            </button>
+            <button class="send-button" id="send-button" type="button" title="Отправить" aria-label="Отправить">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 19V5M6 11l6-6 6 6"/>
+              </svg>
+            </button>
+            <button class="send-button stop-button" id="stop-button" type="button" title="Остановить ответ" aria-label="Остановить ответ" hidden>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="7" y="7" width="10" height="10" rx="2"/>
+              </svg>
+            </button>
+            <input id="attachment-input" type="file" multiple hidden>
+          </div>
+        </div>
+        <p class="composer-hint" id="composer-hint"></p>
+      </footer>
+    </main>
+
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <div class="settings-sheet">
+        <header class="settings-header">
+          <div>
+            <h2 id="settings-title">Настройки DeepSeek</h2>
+            <p>Модель, усилие, баланс и расход токенов</p>
+          </div>
+          <button class="icon-button" id="settings-close" type="button" title="Закрыть настройки" aria-label="Закрыть настройки">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18"/>
+            </svg>
+          </button>
+        </header>
+        <div class="settings-body">
+          <section class="settings-section">
+            <h3>API-ключ</h3>
+            <p class="settings-hint" id="settings-key-status">Ключ не задан</p>
+            <div class="settings-key-row">
+              <input id="settings-key-input" class="settings-input" type="password" autocomplete="off" placeholder="Введите ключ DeepSeek">
+              <button id="settings-key-save" class="settings-button" type="button" disabled>Сохранить</button>
+            </div>
+            <p class="settings-feedback" id="settings-key-feedback" hidden></p>
+          </section>
+          <section class="settings-section">
+            <div class="settings-section-head">
+              <h3>Модель и усилие</h3>
+              <button id="models-refresh" class="text-button" type="button">Обновить</button>
+            </div>
+            <div class="settings-feedback" id="settings-models-status" hidden></div>
+            <label class="settings-field">Модель
+              <select id="settings-model-select" class="settings-select" disabled></select>
+            </label>
+            <label class="settings-field">Усилие
+              <select id="settings-effort-select" class="settings-select" disabled></select>
+            </label>
+            <p class="settings-hint" id="settings-model-meta"></p>
+          </section>
+          <section class="settings-section">
+            <div class="settings-section-head">
+              <h3>Баланс</h3>
+              <button id="balance-refresh" class="text-button" type="button">Обновить</button>
+            </div>
+            <div class="settings-balance" id="settings-balance">—</div>
+          </section>
+          <section class="settings-section">
+            <div class="settings-section-head">
+              <h3>Потрачено токенов</h3>
+              <button id="usage-reset" class="text-button" type="button" title="Сбросить локальный учёт токенов" disabled>Сбросить</button>
+            </div>
+            <div class="settings-usage" id="settings-usage"></div>
+          </section>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="session-dialog" id="session-dialog" aria-labelledby="session-dialog-title">
+      <form class="session-dialog-form" id="session-dialog-form" novalidate>
+        <header class="session-dialog-header">
+          <h2 id="session-dialog-title">Удалить сессию?</h2>
+          <button class="icon-button" id="session-dialog-close" type="button" title="Закрыть" aria-label="Закрыть">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18"/>
+            </svg>
+          </button>
+        </header>
+        <div class="session-dialog-body">
+          <p class="session-dialog-text" id="session-dialog-text"></p>
+        </div>
+        <footer class="session-dialog-actions">
+          <button class="session-dialog-button" id="session-dialog-cancel" type="button">Отмена</button>
+          <button class="session-dialog-button is-danger" id="session-dialog-submit" type="submit">Удалить</button>
+        </footer>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

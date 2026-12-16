@@ -1,0 +1,287 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  --ink: #12243b;
+  --muted: #61758c;
+  --line: #d8e4f0;
+  --card: #ffffff;
+  --accent: #2a67cf;
+  --accent-hover: #2058b5;
+  --danger: #b83a3a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  color: var(--ink);
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 23, 42, 0.32);
+  backdrop-filter: blur(2px);
+}
+
+.approval,
+.empty {
+  position: relative;
+  z-index: 1;
+}
+
+.approval {
+  width: min(780px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 24px 70px rgba(7, 20, 39, 0.28);
+}
+
+.approval-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+h1 {
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+h2 {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badge {
+  flex: 0 0 auto;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #eaf2ff;
+  color: #2459a8;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.summary {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.meta-fields,
+.diff {
+  min-height: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.fields {
+  display: grid;
+  gap: 8px;
+  margin-top: 9px;
+  max-height: 160px;
+  overflow: auto;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.field-name {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.field-value {
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: #f3f7fc;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.diff-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.diff-stats {
+  display: inline-flex;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.added-stat {
+  color: #237a47;
+}
+
+.removed-stat {
+  color: var(--danger);
+}
+
+.diff-body {
+  max-height: min(36vh, 300px);
+  margin-top: 9px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fbfdff;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.diff-hunk + .diff-hunk {
+  border-top: 1px solid var(--line);
+}
+
+.diff-line {
+  display: flex;
+  min-width: max-content;
+  padding: 1px 10px;
+  white-space: pre;
+}
+
+.diff-line .ln {
+  width: 32px;
+  flex: 0 0 auto;
+  color: #95a8bb;
+  user-select: none;
+}
+
+.diff-line .sign {
+  width: 16px;
+  flex: 0 0 auto;
+  color: #8598ac;
+  user-select: none;
+}
+
+.diff-line--added {
+  background: #e8f7ed;
+}
+
+.diff-line--added .sign {
+  color: #237a47;
+}
+
+.diff-line--removed {
+  background: #fdeeee;
+}
+
+.diff-line--removed .sign {
+  color: var(--danger);
+}
+
+.truncated {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.button {
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 9px 18px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.button.secondary {
+  border-color: var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+
+.button.secondary:hover:not(:disabled) {
+  background: #f3f7fc;
+}
+
+.button.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.button.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.empty {
+  width: min(440px, calc(100vw - 48px));
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(7, 20, 39, 0.28);
+  text-align: center;
+}
+
+.empty p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}

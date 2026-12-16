@@ -1,0 +1,3 @@
+export const SIDE_PANEL_TOOLBAR_HEIGHT = 48;
+export const SIDE_PANEL_DIVIDER_HEIGHT = 1;
+export const SIDE_PANEL_RESIZE_HANDLE_WIDTH = 8;

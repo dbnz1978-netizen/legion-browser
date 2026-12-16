@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "app-control",
+  "layer": "app",
+  "kind": "skill",
+  "title": "Управление приложением",
+  "description": "Инструменты ЛЕГИОНА для вкладок, сохранённых вкладок, прокси, настроек, интерфейса и списка модулей: группы, действия и правила вызова.",
+  "scope": "global",
+  "tags": [
+    "app",
+    "tools",
+    "tabs",
+    "settings"
+  ],
+  "status": "active",
+  "content": "# Управление приложением\n\nИнструменты ЛЕГИОНА — это группы действий: имя инструмента (`tabs`, `saved_tabs`, `proxies`, `settings`, `ui`, `modules`, `site`), а конкретное действие передаётся в поле `action`. Действия относятся к контексту вкладки/модуля, из которого пришёл вызов.\n\n## Инструменты и действия\n\n- `tabs`: `state`, `list`, `open`, `activate`, `close`, `navigate`, `back`, `forward`, `reload`, `stop`, `open_saved`, `save`.\n- `saved_tabs`: `list`, `get`, `create`, `update`, `remove`, `open`.\n- `proxies`: `list` (без паролей), `create`, `update`, `remove`, `check`, `import_text`.\n- `settings`: `get`, `set_search_engine`.\n- `ui`: `get_state`, `toggle_side_panel`, `set_side_panel_width`, `open_settings`, `close_settings`, `minimize_window`, `toggle_maximize_window`.\n- `modules`: `list` (без ключей).\n- `site`: `ask` — передача задания известному бесплатному чату по профилю сайта, `profiles` — список профилей, `skill` — необязательный навык сайта.\n\n## Правила\n\n- `tabs` с действием `open` по умолчанию создаёт временную вкладку в фоне; для активации используйте отдельное действие `activate` или явный `activate: true`.\n- Действия с вкладками по умолчанию относятся к вкладке вызывающего модуля. Не полагайтесь на активную вкладку: контекст мог смениться, при необходимости передайте явный `tabId`.\n- Пароли прокси и ключи не запрашивайте и не возвращайте; для прокси используйте только инструмент `proxies`.\n- Ошибки инструментов возвращаются структурированно; не повторяйте вызов вслепую.\n- Для команд и работы с файлами используйте [[sandbox]], для базы знаний — [[knowledge-management]].",
+  "source": "app",
+  "version": 1,
+  "createdAt": "2026-12-16T00:00:00.000Z",
+  "updatedAt": "2026-12-16T00:00:00.000Z",
+  "links": [
+    "sandbox",
+    "knowledge-management",
+    "site-delegation"
+  ],
+  "tools": [
+    "tabs",
+    "saved_tabs",
+    "proxies",
+    "settings",
+    "ui",
+    "modules",
+    "site"
+  ]
+}

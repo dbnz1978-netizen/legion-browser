@@ -1,0 +1,15 @@
+# Пользовательские данные и артефакты сборки
+release/
+source/node_modules/
+source/dist/
+source/.dev-data/
+source/.release-data-backup/
+
+# Исторические локальные архивы и служебные файлы с секретами
+.backup/
+ДИПСИК КЛЮЧ.txt
+ТОКЕН ПОДКЛЮЧЕНИЯ К github.com.txt
+РЕЗИПИТОРИЙ.txt
+*.log
+Thumbs.db
+.DS_Store

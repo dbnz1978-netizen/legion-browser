@@ -1,0 +1,8 @@
+:root {
+  --header-background: linear-gradient(135deg, #0f1b2d 0%, #162941 55%, #0f1a2b 100%);
+  --tabbar-background: linear-gradient(180deg, #15253a 0%, #101d2f 100%);
+  --page-background: #f7fafe;
+  --text-bright: #eaf2ff;
+  --text-active: #16243a;
+  --text-muted: #6c798a;
+}

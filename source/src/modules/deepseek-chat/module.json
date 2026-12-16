@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "deepseek-chat",
+  "name": "DeepSeek",
+  "version": "1.1.1",
+  "description": "Полноценный чат DeepSeek: модели, усилие, баланс, токены, сессии, история и вложения.",
+  "provider": "DeepSeek",
+  "entry": "index.html",
+  "icon": "icons/deepseek-mark.svg",
+  "apiBaseUrl": "https://api.deepseek.com",
+  "allowedHosts": ["api.deepseek.com"],
+  "auth": { "type": "bearer" },
+  "settings": { "label": "Настройки DeepSeek" },
+  "capabilities": ["chat", "sessions", "attachments", "settings", "balance", "usage", "tools"]
+}

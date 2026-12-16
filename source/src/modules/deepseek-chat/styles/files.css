@@ -1,0 +1,29 @@
+.file-visual {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #cbdcf2;
+  border-radius: 8px;
+  background: #e8f1fd;
+}
+
+.file-visual.has-preview {
+  background: #ffffff;
+}
+
+.file-visual-icon {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.file-visual-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}

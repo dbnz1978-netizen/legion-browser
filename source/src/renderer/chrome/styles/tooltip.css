@@ -1,0 +1,84 @@
+.chrome-tooltip {
+  --tooltip-bg: rgba(11, 23, 40, 0.97);
+  --tooltip-border: rgba(168, 200, 255, 0.24);
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  max-width: 260px;
+  padding: 7px 11px 7px 24px;
+  border: 1px solid var(--tooltip-border);
+  border-radius: 9px;
+  background: var(--tooltip-bg);
+  color: #eef6ff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.32),
+    0 1px 0 rgba(255, 255, 255, 0.08) inset;
+}
+
+.chrome-tooltip.is-visible {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.chrome-tooltip::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: #8fb5ff;
+  box-shadow: 0 0 0 2px rgba(143, 181, 255, 0.16);
+}
+
+.chrome-tooltip[data-tone="pause"]::before,
+.chrome-tooltip[data-tone="error"]::before {
+  background: #ff6267;
+  box-shadow: 0 0 0 2px rgba(255, 98, 103, 0.16);
+}
+
+.chrome-tooltip[data-tone="connected"]::before {
+  background: #40c57c;
+  box-shadow: 0 0 0 2px rgba(64, 197, 124, 0.16);
+}
+
+.chrome-tooltip[data-tone="connecting"]::before {
+  background: #f2b23c;
+  box-shadow: 0 0 0 2px rgba(242, 178, 60, 0.16);
+}
+
+.chrome-tooltip::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: var(--arrow-left, 50%);
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-right: 1px solid var(--tooltip-border);
+  border-bottom: 1px solid var(--tooltip-border);
+  background: var(--tooltip-bg);
+  transform: rotate(45deg);
+}
+
+.chrome-tooltip.is-below::after {
+  top: -5px;
+  bottom: auto;
+  border-right: 0;
+  border-bottom: 0;
+  border-top: 1px solid var(--tooltip-border);
+  border-left: 1px solid var(--tooltip-border);
+}

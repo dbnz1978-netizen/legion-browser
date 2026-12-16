@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "site-profile",
+  "id": "chatgpt",
+  "title": "ChatGPT",
+  "domains": [
+    "chatgpt.com",
+    "chat.openai.com"
+  ],
+  "input": {
+    "selectors": [
+      "textarea#prompt-textarea",
+      "#prompt-textarea",
+      "textarea[placeholder]",
+      "[contenteditable=\"true\"][role=\"textbox\"]",
+      "[contenteditable=\"true\"][data-lexical-editor=\"true\"]"
+    ]
+  },
+  "send": {
+    "type": "enter",
+    "key": "Enter"
+  },
+  "answer": {
+    "selectors": [
+      "[data-chatgpt-assistant-response]",
+      "[data-message-author-role=\"assistant\"]",
+      "section[aria-label=\"DIL content\"]"
+    ],
+    "contentSelector": "[data-response-body]"
+  },
+  "generating": {
+    "selectors": [
+      "button[data-testid=\"stop-button\"]",
+      "button[aria-label*=\"Останов\"]",
+      "button[aria-label*=\"Stop\"]"
+    ]
+  },
+  "timeoutMs": 90000,
+  "pollMs": 300,
+  "stableMs": 1000
+}

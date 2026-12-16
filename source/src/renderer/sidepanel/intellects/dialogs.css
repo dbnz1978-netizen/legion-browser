@@ -1,0 +1,156 @@
+.intellect-dialog {
+  width: min(calc(100vw - 28px), 356px);
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  color: #20314a;
+  background: #f7fafe;
+  box-shadow: 0 18px 48px rgba(17, 36, 63, 0.25);
+}
+
+.intellect-dialog::backdrop {
+  background: rgba(19, 38, 63, 0.34);
+}
+
+.intellect-dialog-body {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 32px);
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.intellect-dialog-title {
+  margin: 0 0 4px;
+  color: #172b47;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.intellect-dialog-subtitle {
+  margin: 0 0 14px;
+  color: #627793;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.intellect-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.intellect-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.intellect-field-label {
+  color: #38506e;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.intellect-input,
+.intellect-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cfdded;
+  border-radius: 9px;
+  color: #20314a;
+  background: #ffffff;
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.45;
+  outline: none;
+}
+
+.intellect-input {
+  height: 34px;
+  padding: 0 10px;
+}
+
+.intellect-textarea {
+  min-height: 70px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.intellect-input:focus,
+.intellect-textarea:focus {
+  border-color: #6d9af4;
+  box-shadow: 0 0 0 2px rgba(74, 131, 255, 0.14);
+}
+
+.intellect-field-note {
+  margin: 0;
+  color: #7186a3;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.intellect-dialog-error {
+  padding: 8px 10px;
+  border: 1px solid #f1c8c8;
+  border-radius: 9px;
+  color: #8b2e2e;
+  background: #fff4f4;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.intellect-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.intellect-dialog-button {
+  padding: 8px 14px;
+  border: 1px solid #cfdded;
+  border-radius: 9px;
+  color: #315071;
+  background: #ffffff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.intellect-dialog-button:hover {
+  background: #edf4fc;
+}
+
+.intellect-dialog-button.is-primary {
+  border-color: #3e79ec;
+  color: #ffffff;
+  background: #3e79ec;
+}
+
+.intellect-dialog-button.is-primary:hover {
+  background: #2f6be0;
+}
+
+.intellect-dialog-button.is-danger {
+  border-color: #dc9b9b;
+  color: #a63c3c;
+  background: #fff8f8;
+}
+
+.intellect-dialog-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.intellect-dialog-button:focus-visible {
+  outline: 2px solid #4a83ff;
+  outline-offset: 2px;
+}
+

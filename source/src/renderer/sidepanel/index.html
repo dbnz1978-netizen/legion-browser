@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;"
+  />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Боковой блок</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./intellects/styles.css">
+  <link rel="stylesheet" href="./intellects/cards.css">
+  <link rel="stylesheet" href="./intellects/dialogs.css">
+</head>
+<body>
+  <main class="side-panel" aria-label="Боковой блок">
+    <div class="icon-row">
+      <button class="object-button" type="button" title="Объекты (демонстрационная кнопка)" aria-label="Объекты, демонстрационная кнопка">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z"/>
+          <path d="m4.5 7.2 7.5 4.3 7.5-4.3M12 11.5V21"/>
+        </svg>
+      </button>
+
+      <div class="adaptation" role="group" aria-label="Адаптация левой колонки">
+        <button class="adaptation-button" type="button" data-width="375" title="Мобильная версия — 375 px" aria-label="Мобильная версия — 375 px" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6.5" y="2.5" width="11" height="19" rx="2"/>
+            <path d="M10.5 18.5h3"/>
+          </svg>
+        </button>
+        <button class="adaptation-button" type="button" data-width="768" title="Планшетная версия — 768 px" aria-label="Планшетная версия — 768 px" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="2.5" width="16" height="19" rx="2"/>
+            <path d="M10 18.5h4"/>
+          </svg>
+        </button>
+        <button class="adaptation-button" type="button" data-width="1200" title="Компьютерная версия — 1200 px" aria-label="Компьютерная версия — 1200 px" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="3.5" width="19" height="13" rx="2"/>
+            <path d="M8 20.5h8M12 16.5v4"/>
+          </svg>
+        </button>
+      </div>
+      <output class="width-value" id="left-width" title="Ширина левой колонки" aria-live="polite">— px</output>
+    </div>
+    <div class="icon-divider" aria-hidden="true"></div>
+    <div class="side-body">
+      <section class="intellects" aria-labelledby="intellects-title">
+        <header class="intellects-header">
+          <div class="intellects-heading">
+            <h1 class="intellects-title" id="intellects-title">Интеллекты</h1>
+            <p class="intellects-summary" id="intellects-summary">Загрузка…</p>
+          </div>
+          <button
+            class="intellects-add"
+            id="intellects-add"
+            type="button"
+            title="Добавить интеллект из архива"
+            aria-label="Добавить интеллект из архива"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </button>
+        </header>
+        <div class="intellects-error" id="intellects-error" role="alert" hidden></div>
+        <div class="intellects-empty" id="intellects-empty" hidden>
+          <div class="intellects-empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z"/>
+              <path d="m4.5 7.2 7.5 4.3 7.5-4.3M12 11.5V21"/>
+            </svg>
+          </div>
+          <h2>Пока нет интеллектов</h2>
+          <p>Загрузите архив модуля, чтобы открыть чат с провайдером.</p>
+          <button class="intellects-primary" id="intellects-add-empty" type="button">
+            Загрузить архив
+          </button>
+        </div>
+        <div class="intellects-loading" id="intellects-loading" hidden>Загрузка…</div>
+        <ul class="intellect-list" id="intellect-list"></ul>
+        <input
+          id="intellect-archive-input"
+          type="file"
+          accept=".zip,application/zip"
+          hidden
+        >
+      </section>
+    </div>
+    <dialog class="intellect-dialog" id="intellect-dialog" aria-labelledby="intellect-dialog-title"></dialog>
+    <div class="resize-handle" id="resize-handle" title="Изменить ширину" aria-hidden="true"></div>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

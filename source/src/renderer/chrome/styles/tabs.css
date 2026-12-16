@@ -1,0 +1,249 @@
+.tabbar {
+  position: relative;
+  flex: 0 0 48px;
+  height: 48px;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 4px 16px 0;
+  background: var(--tabbar-background);
+  -webkit-app-region: drag;
+}
+
+.new-tab {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  color: var(--text-bright);
+  background: rgba(255, 255, 255, 0.075);
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.new-tab:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.new-tab svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.tab-list {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 44px;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.tab-list::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  position: relative;
+  height: 34px;
+  min-width: 150px;
+  max-width: 240px;
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 9px 0 12px;
+  border-radius: 10px 10px 0 0;
+  color: #c9d7e8;
+  background: rgba(255, 255, 255, 0.055);
+  font-size: 13px;
+  line-height: 1;
+  cursor: default;
+  -webkit-app-region: no-drag;
+}
+
+.tab:not(.active):hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.tab.active {
+  height: 40px;
+  color: var(--text-active);
+  background: var(--page-background);
+}
+
+.tab-favicon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  color: #e9f2ff;
+  background: rgba(255, 255, 255, 0.11);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tab.active .tab-favicon {
+  color: #14233a;
+  background: #d7e5ff;
+}
+
+.tab-favicon svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.tab-favicon.has-image {
+  background: transparent;
+}
+
+.tab-favicon.is-loading {
+  background: transparent;
+}
+
+.tab.active .tab-favicon.is-loading {
+  background: transparent;
+}
+
+.tab-favicon-image {
+  width: 16px;
+  height: 16px;
+  display: block;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.tab-spinner {
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: tab-spin 0.75s linear infinite;
+  opacity: 0.88;
+}
+
+@keyframes tab-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tab-badges {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.tab-pause-badge,
+.tab-proxy-badge {
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  pointer-events: auto;
+}
+
+.tab-pause-badge {
+  background: #ef4444;
+}
+
+.tab-pause-badge svg {
+  width: 8px;
+  height: 8px;
+  display: block;
+}
+
+.tab-proxy-badge {
+  background: #e7a12a;
+}
+
+.tab-proxy-badge.is-connecting {
+  animation: tab-proxy-blink 0.95s ease-in-out infinite;
+}
+
+.tab-proxy-badge.is-connected {
+  background: #2fa462;
+}
+
+.tab-proxy-badge.is-error {
+  background: #ef4444;
+}
+
+.tab-proxy-badge svg {
+  width: 10px;
+  height: 10px;
+  display: block;
+}
+
+@keyframes tab-proxy-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.tab-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tab-close {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  color: inherit;
+  background: transparent;
+  opacity: 0.62;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.tab-close:hover {
+  background: rgba(127, 127, 127, 0.16);
+  opacity: 1;
+}
+
+.tab-close svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}

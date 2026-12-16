@@ -1,0 +1,185 @@
+* {
+  box-sizing: border-box;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #b8cbe2 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #b8cbe2;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #9db6d5;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #eef4fb;
+}
+
+body {
+  color: #20314a;
+  font-family: "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
+}
+
+.side-panel {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid #d6e1ef;
+  background: #eef4fb;
+}
+
+.icon-row {
+  flex: 0 0 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+}
+
+.object-button {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid #d4e1f2;
+  border-radius: 9px;
+  color: #20344e;
+  background: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+}
+
+.object-button:hover {
+  border-color: #c2d4eb;
+  background: #ffffff;
+}
+
+.object-button:focus-visible {
+  outline: 2px solid #4a83ff;
+  outline-offset: 2px;
+}
+
+.object-button svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.adaptation {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid #d4e1f2;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.adaptation-button {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  color: #20344e;
+  background: transparent;
+  cursor: pointer;
+}
+
+.adaptation-button:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.adaptation-button[aria-pressed="true"] {
+  color: #17315a;
+  background: #d9e8fb;
+  box-shadow: inset 0 0 0 1px rgba(74, 131, 255, 0.18);
+}
+
+.adaptation-button:focus-visible {
+  outline: 2px solid #4a83ff;
+  outline-offset: 2px;
+}
+
+.adaptation-button svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.width-value {
+  color: #4b5f7a;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding: 0 2px;
+}
+
+.icon-divider {
+  flex: 0 0 1px;
+  height: 1px;
+  background: #d3dfee;
+}
+
+.side-body {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.resize-handle {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 8px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.resize-handle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 3px;
+  height: 46px;
+  margin-top: -23px;
+  border-radius: 2px;
+  background: rgba(86, 113, 153, 0.32);
+}
+
+body.is-resizing {
+  cursor: ew-resize;
+  user-select: none;
+}

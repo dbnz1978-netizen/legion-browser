@@ -1,0 +1,224 @@
+.header {
+  flex: 0 0 72px;
+  height: 72px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(240px, 44vw, 620px) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 0 18px;
+  color: var(--text-bright);
+  background: var(--header-background);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 6px 18px rgba(0, 0, 0, 0.18);
+  -webkit-app-region: drag;
+}
+
+.nav,
+.search,
+.header-right {
+  -webkit-app-region: no-drag;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-button {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  color: #e9f2ff;
+  background: transparent;
+  cursor: pointer;
+}
+
+.icon-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.icon-button:disabled {
+  color: #e9f2ff;
+  opacity: 1;
+  cursor: default;
+}
+
+.icon-button svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+#reload-button .reload-stop-icon {
+  display: none;
+}
+
+#reload-button.is-loading .reload-icon {
+  display: none;
+}
+
+#reload-button.is-loading .reload-stop-icon {
+  display: block;
+}
+
+.search {
+  width: 100%;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+  padding: 0 4px 0 15px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 14px;
+  background: #f8fbff;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 8px 22px rgba(0, 0, 0, 0.16);
+}
+
+.search svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  display: block;
+}
+
+.search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: #202938;
+  background: transparent;
+  font-size: 14px;
+  user-select: text;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.search-button {
+  height: 34px;
+  flex: 0 0 auto;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  color: #ffffff;
+  background: linear-gradient(180deg, #4a83ff 0%, #2b60ee 100%);
+  box-shadow: 0 4px 10px rgba(29, 76, 205, 0.28), 0 1px 0 rgba(255, 255, 255, 0.22) inset;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.search-button:hover {
+  background: linear-gradient(180deg, #5a90ff 0%, #356af4 100%);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.settings-button {
+  margin-left: 0;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.sidebar-button {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.sidebar-button.is-active {
+  color: #cfe2ff;
+  background: rgba(91, 143, 255, 0.22);
+}
+
+.save-tab-button .save-tab-icon.is-saved {
+  display: none;
+}
+
+.save-tab-button.is-saved {
+  color: #dce9ff;
+  background: rgba(91, 143, 255, 0.22);
+}
+
+.save-tab-button.is-saved .save-tab-icon.is-pending {
+  display: none;
+}
+
+.save-tab-button.is-saved .save-tab-icon.is-saved {
+  display: block;
+}
+
+.save-tab-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.settings-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.window-controls {
+  display: flex;
+  align-items: center;
+  margin-right: -18px;
+  -webkit-app-region: no-drag;
+}
+
+.window-control {
+  width: 46px;
+  height: 32px;
+  flex: 0 0 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  color: #e9f2ff;
+  background: transparent;
+  cursor: default;
+}
+
+.window-control:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.window-control:active {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.window-control--close:hover {
+  background: #e81123;
+}
+
+.window-control svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+.window-control .window-icon-restore {
+  display: none;
+}
+
+.window-control.is-maximized .window-icon-maximize {
+  display: none;
+}
+
+.window-control.is-maximized .window-icon-restore {
+  display: block;
+}

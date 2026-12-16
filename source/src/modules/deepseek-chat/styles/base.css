@@ -1,0 +1,178 @@
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #b8cbe2 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #b8cbe2;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #9db6d5;
+}
+
+:root {
+  --bg: #f7fafe;
+  --panel: #eef4fb;
+  --panel-strong: #e6effa;
+  --border: #d6e2f1;
+  --border-strong: #c6d7eb;
+  --text: #20314a;
+  --text-strong: #152b47;
+  --muted: #667c9a;
+  --accent: #3e79ec;
+  --accent-dark: #2d65d6;
+  --danger: #a63c3c;
+  --shadow: 0 12px 32px rgba(20, 43, 78, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+body {
+  color: var(--text);
+  font-family: "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+.deepseek-app {
+  position: relative;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.icon-button {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  color: #4c6587;
+  background: transparent;
+}
+
+.icon-button:hover {
+  color: #223e63;
+  background: rgba(210, 227, 247, 0.75);
+}
+
+.icon-button:disabled {
+  color: #9aabbf;
+  opacity: 0.6;
+}
+
+.icon-button svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.icon-button:focus-visible,
+.send-button:focus-visible,
+.new-session-button:focus-visible,
+.text-button:focus-visible,
+.settings-button:focus-visible,
+.status-chip:focus-visible,
+.session-open:focus-visible,
+.session-action:focus-visible,
+.pending-file-remove:focus-visible,
+.code-action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.text-button {
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--accent-dark);
+  background: transparent;
+  font-size: 11px;
+}
+
+.text-button:hover {
+  background: #e9f1fc;
+}
+
+.text-button:disabled {
+  color: #9aabbf;
+}
+
+.toast {
+  position: fixed;
+  z-index: 80;
+  right: 14px;
+  bottom: 16px;
+  left: 14px;
+  width: fit-content;
+  max-width: calc(100% - 28px);
+  margin: 0 auto;
+  padding: 9px 13px;
+  border: 1px solid #bdcee5;
+  border-radius: 10px;
+  color: #263f61;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(20, 43, 78, 0.17);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.toast.is-error {
+  border-color: #efc1c1;
+  color: #8b2e2e;
+  background: #fff7f7;
+}
+
+.sessions-toggle,
+.sessions-close {
+  display: none;
+}

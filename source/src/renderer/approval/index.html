@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Подтверждение изменения базы знаний</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main class="approval" id="approval" hidden>
+      <header class="approval-head">
+        <div>
+          <p class="eyebrow">База знаний ЛЕГИОНА</p>
+          <h1>Подтвердите изменение</h1>
+        </div>
+        <span class="badge" id="action-badge"></span>
+      </header>
+
+      <p class="summary" id="summary"></p>
+      <p class="meta" id="meta"></p>
+
+      <section class="meta-fields" id="fields" hidden>
+        <h2>Изменённые поля</h2>
+        <div class="fields" id="field-list"></div>
+      </section>
+
+      <section class="diff" id="diff" hidden>
+        <div class="diff-head">
+          <h2>Изменения текста</h2>
+          <span class="diff-stats">
+            <span class="added-stat" id="additions"></span>
+            <span class="removed-stat" id="removals"></span>
+          </span>
+        </div>
+        <div class="diff-body" id="diff-lines"></div>
+        <p class="truncated" id="truncated" hidden>Diff показан не полностью.</p>
+      </section>
+
+      <footer class="actions">
+        <button type="button" class="button secondary" id="cancel-button">
+          Отменить
+        </button>
+        <button type="button" class="button primary" id="apply-button">
+          Применить
+        </button>
+      </footer>
+    </main>
+    <section class="empty" id="empty" hidden>
+      <h1>Нет активного предложения</h1>
+      <p>Карточка подтверждения уже закрыта.</p>
+    </section>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

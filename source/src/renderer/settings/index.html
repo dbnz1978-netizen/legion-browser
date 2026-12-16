@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;"
+  />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Настройки ЛЕГИОНА</title>
+  <link rel="stylesheet" href="../chrome/styles/tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="settings-backdrop">
+    <section class="settings-panel" aria-label="Настройки">
+      <aside class="settings-sidebar">
+        <div class="sidebar-brand">Настройки</div>
+
+        <nav class="settings-tabs" role="tablist" aria-orientation="vertical">
+          <button
+            class="settings-tab is-active"
+            id="tab-proxy"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-settings-tab="proxy"
+          >Прокси</button>
+          <button
+            class="settings-tab"
+            id="tab-sound"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-settings-tab="sound"
+          >Звук</button>
+          <button
+            class="settings-tab"
+            id="tab-update"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-settings-tab="update"
+          >Обновление</button>
+        </nav>
+
+        <div class="sidebar-search">
+          <label for="search-engine">Поисковая система</label>
+          <select id="search-engine" aria-label="Поисковая система"></select>
+          <p class="search-status" id="search-status" role="status"></p>
+        </div>
+      </aside>
+
+      <main class="settings-content">
+        <div class="content-heading">
+          <div>
+            <p class="eyebrow" id="settings-eyebrow">СЕТЬ</p>
+            <h2 id="settings-title">Прокси</h2>
+          </div>
+          <button class="settings-close" id="close-button" type="button" title="Закрыть" aria-label="Закрыть">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18"/>
+            </svg>
+          </button>
+        </div>
+
+        <section
+          class="settings-pane proxy-pane"
+          id="panel-proxy"
+          role="tabpanel"
+          aria-labelledby="tab-proxy"
+          data-settings-panel="proxy"
+        >
+          <div class="proxy-toolbar">
+            <div class="toolbar-group">
+              <button class="button primary" id="add-proxy" type="button">Добавить прокси</button>
+              <button class="button" id="check-selected" type="button" disabled>Проверить</button>
+              <button class="button danger" id="delete-selected" type="button" disabled>Удалить выбранные</button>
+              <button class="button" id="export-selected" type="button" disabled>Экспорт</button>
+              <button class="button" id="import-proxies" type="button">Импорт</button>
+            </div>
+            <div class="proxy-summary" id="proxy-summary"></div>
+          </div>
+
+          <div class="proxy-message" id="proxy-message" role="status" aria-live="polite" hidden></div>
+
+          <section class="mass-add" aria-label="Массовое добавление прокси">
+            <div class="mass-add-head">
+              <label for="mass-proxies">Массовое добавление</label>
+              <span>Одна строка — один прокси; схемы HTTP, HTTPS, SOCKS4, SOCKS5</span>
+            </div>
+            <div class="mass-add-row">
+              <textarea
+                id="mass-proxies"
+                rows="2"
+                spellcheck="false"
+                placeholder="socks5://user:pass@host:1080&#10;http://host:8080&#10;host:port:user:pass"
+              ></textarea>
+              <button class="button primary" id="mass-add" type="button" disabled>Добавить</button>
+            </div>
+          </section>
+
+          <div class="proxy-table-shell" id="proxy-table-shell">
+            <table class="proxy-table" aria-label="Список прокси">
+              <colgroup>
+                <col class="proxy-col-select">
+                <col class="proxy-col-type">
+                <col class="proxy-col-host">
+                <col class="proxy-col-port">
+                <col class="proxy-col-login">
+                <col class="proxy-col-password">
+                <col class="proxy-col-status">
+                <col class="proxy-col-actions">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col" class="proxy-select-heading">
+                    <input id="select-all-proxies" type="checkbox" aria-label="Выбрать все прокси">
+                  </th>
+                  <th scope="col">Тип</th>
+                  <th scope="col">Хост</th>
+                  <th scope="col">Порт</th>
+                  <th scope="col">Логин</th>
+                  <th scope="col">Пароль</th>
+                  <th scope="col">Проверка</th>
+                  <th scope="col" class="proxy-actions-heading">Действия</th>
+                </tr>
+              </thead>
+              <tbody id="proxy-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          class="settings-pane placeholder-pane"
+          id="panel-sound"
+          role="tabpanel"
+          aria-labelledby="tab-sound"
+          data-settings-panel="sound"
+          hidden
+        >
+          <div class="placeholder-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
+              <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
+            </svg>
+          </div>
+          <h3>Звук</h3>
+          <p>Настройки звука будут добавлены на следующем этапе.</p>
+        </section>
+
+        <section
+          class="settings-pane placeholder-pane"
+          id="panel-update"
+          role="tabpanel"
+          aria-labelledby="tab-update"
+          data-settings-panel="update"
+          hidden
+        >
+          <div class="placeholder-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12M8 11l4 4 4-4"/>
+              <path d="M5 19h14"/>
+            </svg>
+          </div>
+          <h3>Обновление</h3>
+          <p>Раздел обновления приложения будет добавлен на следующем этапе.</p>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

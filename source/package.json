@@ -1,0 +1,41 @@
+{
+  "name": "legion-browser",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ЛЕГИОН — модульный браузер для Windows на Electron и Chromium",
+  "author": "LEGION",
+  "main": "dist/main/index.js",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.main.json && tsc -p tsconfig.renderer.json && node scripts/copy-static.mjs && node scripts/package-modules.mjs",
+    "start": "node scripts/clean.mjs && tsc -p tsconfig.main.json && tsc -p tsconfig.renderer.json && node scripts/copy-static.mjs && node scripts/package-modules.mjs && electron .",
+    "typecheck": "tsc --noEmit -p tsconfig.main.json && tsc --noEmit -p tsconfig.renderer.json",
+    "pretest": "npm run build",
+    "test": "node --test",
+    "dist": "node scripts/clean.mjs && tsc -p tsconfig.main.json && tsc -p tsconfig.renderer.json && node scripts/copy-static.mjs && node scripts/package-modules.mjs && node --test && node scripts/clean-release.mjs && electron-builder --win --x64 --dir --publish never && node scripts/copy-module-archives.mjs && node scripts/restore-release-data.mjs && node scripts/clean-release-meta.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.1",
+    "typescript": "7.0.2"
+  },
+  "build": {
+    "appId": "com.legion.browser",
+    "productName": "ЛЕГИОН",
+    "asar": true,
+    "directories": {
+      "output": "../release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ]
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1"
+  }
+}
